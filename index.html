@@ -476,6 +476,35 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac)}
 @media(min-width:1025px){.home{--cw:calc((100vw - 32px)*.2874 - 8px)}}
 @media(min-width:601px) and (max-height:780px) and (max-width:1799px){.home{--ih:170px}}
 @media(min-width:601px) and (min-height:781px) and (max-width:1100px){.home{--ih:275px}}
+
+/* about (modelled on the reference: statement, portrait + text column, three values) */
+.ab{padding:96px var(--p) 80px;min-height:100vh}
+.abh{margin:0;font-size:clamp(34px,5.6vw,92px);line-height:1.02;font-weight:500;letter-spacing:-.05em;max-width:15ch}
+.abg{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:min(14vh,140px)}
+.abp{grid-column:1/span 1;position:sticky;top:96px;align-self:start;aspect-ratio:4/5;background:#d8d2c8;overflow:hidden}
+.abp img{width:100%;height:100%;object-fit:cover;display:block}
+.abt{grid-column:3/span 2;display:flex;flex-direction:column;gap:64px}
+.abb h3{margin:0 0 20px}.abb p{margin:0;font-size:18px;line-height:1.35;letter-spacing:-.02em;max-width:34ch}.abb p+p{margin-top:24px}
+.abb ol{margin:0;padding:0;list-style:none;font-size:18px;line-height:1.5;letter-spacing:-.02em}.abb ol span{color:var(--mut);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;margin-inline-end:6px}
+.abvh{margin:min(18vh,180px) 0 32px;font-size:clamp(28px,4vw,64px);line-height:1.05;font-weight:500;letter-spacing:-.045em;max-width:16ch}
+.abvs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:min(76vh,720px)}
+.abv{position:relative;overflow:hidden;background:var(--vc);color:#fff;cursor:default;outline-offset:-3px}
+.abv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ex),opacity .7s var(--ex2)}
+.abv::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0) 38%,rgba(0,0,0,.55))}
+.abv .vt{position:absolute;z-index:2;inset:16px 16px auto;display:flex;gap:14px;font-size:15px;letter-spacing:-.01em;text-transform:uppercase}
+.abv .vt b{font-weight:500}
+.abv .vp{position:absolute;z-index:2;inset:auto 16px 16px;transition:opacity .6s var(--ex2),transform .8s var(--ex)}
+.abv .vp p{margin:0;font-size:17px;line-height:1.3;letter-spacing:-.01em;max-width:30ch}
+@media(hover:hover){
+.abv::after{content:"";position:absolute;inset:0;z-index:1;background:var(--vc);clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ex)}
+.abv .vp{opacity:0;transform:translateY(14px)}
+.abv:hover::after,.abv:focus-visible::after{clip-path:inset(0)}
+.abv:hover img,.abv:focus-visible img{transform:scale(1.06);opacity:.18}
+.abv:hover .vp,.abv:focus-visible .vp{opacity:1;transform:none;transition-delay:.25s}
+.abvs:hover .abv:not(:hover) img{filter:grayscale(1) brightness(.7)}
+}
+@media(max-width:800px){.ab{padding:84px var(--p) 56px}.abg{grid-template-columns:1fr;margin-top:40px}.abp{position:static;width:56vw}.abt{grid-column:auto;gap:40px;margin-top:24px}.abvs{grid-template-columns:1fr;height:auto}.abv{height:84vw}.abv .vp{opacity:1}}
+@media(min-width:801px) and (max-width:1100px){.abp{grid-column:1/span 2}.abt{grid-column:3/span 2}}
 </style>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -508,7 +537,10 @@ const card=(p,i,sfx)=>`<a class="card" href="#/work/${p.s}" data-s="${p.s}" drag
 const wrap=t=>`<span class="ln"><span>${t}</span></span>`;
 const homeH=f=>{const chk='<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 1.8l1.9 1.4 2.3-.1.9 2.2 2 1.2-.6 2.3.6 2.2-2 1.2-.9 2.2-2.3-.1L10 18.2l-1.9-1.4-2.3.1-.9-2.2-2-1.2.6-2.2-.6-2.3 2-1.2.9-2.2 2.3.1z"/><path d="M6.8 10.2l2.2 2.2 4.2-4.4"/></svg>';const wa='https://wa.me/'+PHONE.replace(/\D/g,'');const intro=`<div class="intro"><div class="ihd"><div class="iid"><div class="iport"><img src="assets/portrait.jpg" alt="Portrait of Mohamed Elmeligy" onerror="this.remove()"></div><div class="inm"><strong>Mohamed Elmeligy</strong><span>Product &amp; UX Designer \u00b7 Cairo</span></div><span class="iotw"><i></i>Open to work</span></div><h1 class="ih1">Design that is <b>clear</b>, <b>accessible</b> and built to <b>scale</b>.</h1><p class="isub">Product designer with <b>around 4 years</b> across fintech, real estate, edtech and healthcare. I work on <b>design systems</b>, <b>accessibility</b> and <b>Arabic and English</b> interfaces.</p><div class="icta"><a class="ib p" data-go="#/contact" href="#/contact">Get in touch</a><a class="ib" data-go="#/resume" href="#/resume">Resume</a></div></div><div class="irt"><ul class="ichk"><li>${chk}<span>Design systems with Atomic Design and design tokens</span></li><li>${chk}<span>WCAG 2.1 AA accessibility, built for RTL and LTR</span></li></ul><p class="iprev"><em>Now</em> UX Labs <em>Before</em> SGT, Nami, Aqua</p></div></div>`;return f?`<div class="hdual"><section class="home hr">${intro}<div class="rail">${PR.map(card).join('')}</div></section><section class="home gridv" data-lenis-prevent><div class="ptitle">${t('cases')}</div><div class="rail">${PR.map(card).join('')}</div></section></div>`:`<section class="home">${intro}<div class="rail" id="rl">${[0,1,2].flatMap(()=>PR).map(card).join('')}</div></section>`};
 const archH=f=>`<section class="page"><div class="ptitle">${t('archive')}</div><div class="arch">${PR.map(p=>`<a class="card" href="#/work/${p.s}" data-s="${p.s}"><div class="im" style="--tone:${p.tone}"><div class="in">${im(p,1)}</div></div><div class="meta up"><span>${p.n}</span><span class="mut">${p.yr}</span></div></a>`).join('')}</div></section>`;
-const aboutH=f=>`<section class="page"><div class="ptitle">${t('about')}</div><div class="aport"><div class="in" style="position:absolute;inset:0"><img src="assets/portrait.jpg" alt="" onerror="this.remove()"></div></div><div class="acc"><p class="rv" style="font-size:21.2px;letter-spacing:-.02em;line-height:1.25;max-width:30ch;margin-bottom:40px">${t('aboutP')}</p>${(AR?SVAR:SV).map(([a,b])=>`<div class="it"><button><span>${a}</span><span class="pl">+</span></button><div class="c"><p>${b}</p></div></div>`).join('')}<div class="it"><a class="up" style="display:block;padding:14px 0" href="https://www.behance.net/meliiigy">Behance ↗</a></div><div class="it"><a class="up" style="display:block;padding:14px 0" href="https://www.linkedin.com/in/meliiigy/">LinkedIn ↗</a></div></div></section>`;
+const ABV=[['01','Clarity','I cut what does not help people finish their task. Fewer steps, plain words, one clear next action.','assets/portrait.jpg','#84826b'],['02','Access','Interfaces that work for everyone: WCAG 2.1 AA, Arabic and English, right to left and left to right.','assets/sabeely-14.jpg','#3d4a46'],['03','Craft','Design systems, tokens and details that stay consistent as products grow and teams change.','assets/nas2nas-14.jpg','#a4624a']];
+const ABVAR=[['٠١','الوضوح','أحذف كل ما لا يساعد الناس على إنهاء مهمتهم. خطوات أقل، وكلمات بسيطة، وخطوة تالية واضحة.','assets/portrait.jpg','#84826b'],['٠٢','الإتاحة','واجهات تعمل للجميع: معايير WCAG 2.1 AA، بالعربية والإنجليزية، من اليمين لليسار وبالعكس.','assets/sabeely-14.jpg','#3d4a46'],['٠٣','الإتقان','أنظمة تصميم ورموز وتفاصيل تبقى متسقة مع نمو المنتجات وتغيّر الفرق.','assets/nas2nas-14.jpg','#a4624a']];
+const ABWORK=['Product strategy','Digital experiences and dashboards','UX audits and benchmarking','Design systems and tokens','Accessibility, WCAG 2.1 AA','Arabic and English, RTL and LTR','UX writing'];
+const aboutH=f=>`<section class="page ab"><h1 class="abh">${AR?'أصمّم منتجات واضحة وسهلة الاستخدام، والأنظمة التي تقف خلفها.':'I design clear, accessible products and the systems behind them.'}</h1><div class="abg"><div class="abp"><img src="assets/portrait.jpg" alt="" onerror="this.remove()"></div><div class="abt"><div class="abb"><h3 class="up">${AR?'نبذة':'About me'}</h3><p>${t('aboutP')}</p></div>${(AR?SVAR:SV).map(([a,b])=>`<div class="abb"><h3 class="up">${a}</h3><p>${b}</p></div>`).join('')}<div class="abb"><h3 class="up">${AR?'ماذا أفعل':'What I do'}</h3><ol>${ABWORK.map((x,i)=>`<li><span>0${i+1}.</span> ${x}</li>`).join('')}</ol></div><div class="abb"><h3 class="up">${AR?'تابعني':'Elsewhere'}</h3><a class="ilk" href="https://www.behance.net/meliiigy">Behance ↗</a><br><a class="ilk" href="https://www.linkedin.com/in/meliiigy/">LinkedIn ↗</a></div></div></div><div class="abvh">${AR?'منهجي يقوده ثلاث قيم':'My approach is guided by three values'}</div><div class="abvs">${(AR?ABVAR:ABV).map(([n,t_,d,img,c])=>`<div class="abv" tabindex="0" style="--vc:${c}"><img src="${img}" alt="" onerror="this.remove()"><div class="vt"><span>${n}</span><b>${t_}</b></div><div class="vp"><p>${d}</p></div></div>`).join('')}</div></section>`;
 const EMAIL='Mohamed.elmeliiggy@gmail.com',PHONE='+201006990837';
 const rowsH=(a)=>a.map(([k,v])=>`<div class="rrow"><span class="mut">${k}</span><span>${v}</span></div>`).join('');
 const resumeH=f=>`<section class="page long"><div class="ptitle">${t('resume')}</div><div class="lg">
