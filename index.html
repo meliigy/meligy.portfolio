@@ -464,7 +464,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac)}
 
 /* project cards: ~3 visible + a peek of the 4th; height adapts to the viewport */
 @media(min-width:601px){.home{--cw:min(30vw,540px)}.card .im{aspect-ratio:auto;height:min(calc(var(--cw)*1.25),calc(100vh - 150px - var(--ih)))}}
-@media(min-width:601px) and (max-height:780px){.isub,.irt{display:none}.home{--ih:225px}}
+@media(min-width:601px) and (max-height:780px){.home{--ih:215px}.ih1{font-size:min(2.9vw,5.4vh)}.isub{font-size:14px;line-height:1.4;max-width:72ch}.ihd{gap:9px}.intro{top:76px}.ib{height:36px}}
+.rail .card .im .in img{object-position:50% 38%;transform:translateX(calc(var(--pv,0)*1px)) scale(1.06);will-change:transform}
+.rail .card:hover .im .in img{transform:translateX(calc(var(--pv,0)*1px)) scale(1.06)}
 @media(min-width:601px) and (min-height:781px) and (max-width:1100px){.home{--ih:330px}}
 </style>
 <script>
@@ -558,10 +560,10 @@ try{lenis.on('scroll',e=>{const n=$('.nav',hdr);if(!n||mvOn)return;if(e.scroll>1
 function render(h){app.innerHTML=pageFor(h);scrollTo(0,0);lenis&&lenis.scrollTo(0,{immediate:true});mountRail();$$('.it button',app).forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));navActive();$('.nav',hdr).classList.remove('hide');requestAnimationFrame(()=>requestAnimationFrame(()=>{reveal();$$('.chero .ln',app).forEach((l,i)=>setTimeout(()=>l.classList.add('on'),150+i*90))}))}
 function mountRail(){const rl=$('#rl',app);if(!rl)return;let x=0,tx=0,sw=0,drag=false,sx=0,st=0,mv_=0;const m=()=>{sw=rl.scrollWidth/3;x=tx=-sw};m();addEventListener('resize',m);
 const wh=e=>{if(!rl.isConnected||mvOn||busy||$('#cm').classList.contains('open'))return;tx-=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*1.1;e.preventDefault()};addEventListener('wheel',wh,{passive:false});
-rl.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.target.closest)drag=true;drag=true;sx=e.clientX;st=tx;mv_=0});addEventListener('pointerup',()=>drag=false);
-addEventListener('pointermove',e=>{if(drag){mv_=Math.abs(e.clientX-sx);tx=st+(e.clientX-sx)}});
+rl.addEventListener('pointerdown',e=>{lx=e.clientX;if(e.pointerType==='touch'&&e.target.closest)drag=true;drag=true;sx=e.clientX;st=tx;mv_=0});let lx=0,vel=0;addEventListener('pointerup',()=>{if(drag){tx+=vel*14}drag=false;vel=0});
+addEventListener('pointermove',e=>{if(drag){mv_=Math.abs(e.clientX-sx);vel=e.clientX-lx;lx=e.clientX;tx=st+(e.clientX-sx)}else lx=e.clientX});
 rl.addEventListener('click',e=>{if(mv_>6){e.preventDefault();e.stopPropagation()}},true);
-(function loop(){if(!rl.isConnected){removeEventListener('wheel',wh);return}x+=(tx-x)*.09;if(x<-2*sw){x+=sw;tx+=sw}if(x>0){x-=sw;tx-=sw}railX=x/sw;rl.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(loop)})()}
+(function loop(){if(!rl.isConnected){removeEventListener('wheel',wh);return}const dv=tx-x;x+=dv*.075;rl.style.setProperty('--pv',Math.max(-36,Math.min(36,dv*.07)).toFixed(2));if(x<-2*sw){x+=sw;tx+=sw}if(x>0){x-=sw;tx-=sw}railX=x/sw;rl.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(loop)})()}
 const fol=document.createElement('div');fol.id='fol';fol.innerHTML=t('view');document.body.append(fol);
 let fx=0,fy=0,mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
 (function fl(){fx+=(mx-fx)*.16;fy+=(my-fy)*.16;fol.style.transform=fol.classList.contains('on')?`translate(${fx}px,${fy}px) scale(1)`:`translate(${fx}px,${fy}px) scale(0)`;requestAnimationFrame(fl)})();
