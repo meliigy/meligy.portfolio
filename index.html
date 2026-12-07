@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>
-:root{--bg:#f8f6f2;--ink:#111;--mut:rgba(17,17,17,.5);--olive:#84826b;--ex:cubic-bezier(.87,0,.13,1);--ex2:cubic-bezier(.645,.045,.355,1);--p:16px;--cw:min(27.85vw,calc((100vh - 175px)*.8));--gap:8px}
+:root{--bg:#fff;--ink:#16241c;--mut:rgba(22,36,28,.52);--olive:#57886C;--g1:#81A684;--g2:#57886C;--ex:cubic-bezier(.87,0,.13,1);--ex2:cubic-bezier(.645,.045,.355,1);--p:16px;--cw:min(27.85vw,calc((100vh - 175px)*.8));--gap:8px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
 body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:1.7;letter-spacing:-.01em;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -160,7 +160,7 @@ body.pre .card .cap .roll{transform:translateY(100%)}
 .roll.lg{height:24px}.roll.lg>span>i{height:24px;line-height:12px}a:hover>.roll.lg>span{transform:translateY(-24px)}
 .hdr .col3 button{display:block}
 body{transition:background-color .5s var(--ex2),color .5s var(--ex2)}
-:root[data-theme=dark]{--bg:#121211;--ink:#f1efe9;--mut:rgba(241,239,233,.5);--olive:#46453a}
+:root[data-theme=dark]{--bg:#0f1712;--ink:#f2f7f3;--mut:rgba(242,247,243,.55);--olive:#2f4a3a;--g1:#81A684;--g2:#81A684}
 [data-theme=dark] .card .im,[data-theme=dark] .cimg{background:color-mix(in srgb,var(--tone) 34%,#0b0b0b)}
 [data-theme=dark] .aport{background:#2a2925}
 [data-theme=dark] .acc .it{border-color:rgba(241,239,233,.2)}
@@ -190,8 +190,8 @@ html[lang=ar] .sigh{text-align:right}
 
 .hdr{position:fixed;top:0;left:0;right:0;height:auto;padding:12px var(--p) 0;display:flex;justify-content:center;grid-template-columns:none;pointer-events:none}
 .hdr.static{position:absolute}
-.nav{--tint:rgba(17,17,17,.07);display:flex;align-items:center;gap:6px;height:48px;padding-block:0;padding-inline:18px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 10px 30px -12px rgba(17,17,17,.2);font-size:13px;line-height:1;font-weight:500;transition:transform .7s var(--ex)}
-[data-theme=dark] .nav{--tint:rgba(241,239,233,.1);box-shadow:0 10px 30px -12px rgba(0,0,0,.65)}
+.nav{--tint:rgba(87,136,108,.12);display:flex;align-items:center;gap:6px;height:48px;padding-block:0;padding-inline:18px 6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 10px 30px -12px rgba(17,17,17,.2);font-size:13px;line-height:1;font-weight:500;transition:transform .7s var(--ex)}
+[data-theme=dark] .nav{--tint:rgba(129,166,132,.16);box-shadow:0 10px 30px -12px rgba(0,0,0,.65)}
 .nav.hide{transform:translateY(-130%)}
 .nav a,.nav button{pointer-events:auto}
 .nv-logo{display:block;margin-inline-end:10px}
@@ -438,6 +438,12 @@ html[lang=ar] .ptitle,html[lang=ar] .chero h1{letter-spacing:0}
 .home,.rail{touch-action:none}
 @media(hover:none){.hv{display:none!important}.rail .card:hover .im .in{transform:none;filter:none}.rail .card{cursor:pointer}#fol{display:none!important}}
 @media(max-width:800px){.tile .face .home.gridv{width:100vw}}
+
+.nv-cta,.ib.p{background:var(--g2)!important;color:#fff!important}.ib.p:hover{background:var(--g2)!important}
+.ih1 b,.isub b{color:var(--g2)}[data-theme=dark] .ih1 b,[data-theme=dark] .isub b{color:var(--g1)}
+.spro i{background:var(--g2)}.nv-links a:hover,.nv-links a.a{color:var(--g2)}
+::selection{background:var(--g1);color:#fff}
+.mopen .nv-cta{background:#fff!important;color:var(--g2)!important}
 </style>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
