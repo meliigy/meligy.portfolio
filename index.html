@@ -577,6 +577,31 @@ h1,h2,h3,.ptitle,.stmt,.ct .em,.nextc h2,.chero h1,.ih1,.vtt,.inm strong,.voc b{
 @media(max-width:1099px){.vintro .ih1{font-size:clamp(26px,6vw,40px)}}
 @media(max-width:800px){.ptitle{font-size:40px}.stmt{font-size:24px}}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .ptitle,html[lang=ar] .stmt,html[lang=ar] .ih1,html[lang=ar] .up,html[lang=ar] .meta,html[lang=ar] .cap{font-family:'IBM Plex Sans Arabic','Inter Tight',sans-serif;letter-spacing:0}
+
+/* about v2: numbered sections with column guides (reference screenshots) */
+.ab2{position:relative;padding:112px var(--p) 80px;background-image:linear-gradient(to right,rgba(17,17,17,.045) 1px,transparent 1px);background-size:calc((100% - 2*var(--p))/6) 100%;background-position:var(--p) 0;background-repeat:repeat-x}
+[data-theme=dark] .ab2{background-image:linear-gradient(to right,rgba(241,239,233,.06) 1px,transparent 1px)}
+.ab2{--t2:rgba(17,17,17,.055);--t3:rgba(17,17,17,.1)}[data-theme=dark] .ab2{--t2:rgba(241,239,233,.07);--t3:rgba(241,239,233,.14)}
+.a2l{display:flex;flex-direction:column;gap:120px}
+.a2c{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.a2n{display:block;font:400 16px/1 var(--it);color:var(--ink);margin-bottom:6px}
+.a2c h1,.a2c h2{margin:0;font-family:var(--sw);font-weight:500;font-size:clamp(48px,5vw,72px);line-height:1;letter-spacing:-.04em}
+.a2p{margin:32px 0 0;max-width:34em;font-size:16px;line-height:1.5;color:var(--mut)}
+.a2s{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:520px;margin-top:32px;padding:24px 0;border-block:1px solid var(--t3)}
+.a2s b{display:block;font:400 26px/1.2 var(--it);letter-spacing:-.02em}
+.a2s span{font-size:14px;color:var(--ink)}
+.a2k{margin-top:32px}
+.a2k img{display:block;width:150px;height:150px;object-fit:cover;border-radius:16px}
+.a2k nav{display:flex;gap:24px;margin-top:20px}
+.a2k a{font-size:14px;text-transform:uppercase;letter-spacing:-.01em}
+.a2k a:hover{text-decoration:underline;text-underline-offset:5px}
+.a2i img{display:block;width:min(100%,480px);aspect-ratio:1;object-fit:cover;border-radius:16px;margin-inline-start:auto}
+.a2u{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px;max-width:660px;margin-inline-start:auto;width:100%}
+.a2u li{display:flex;align-items:center;gap:20px;padding:16px;border-radius:12px;background:var(--t2)}
+.a2u i{display:grid;place-items:center;width:60px;height:60px;border-radius:10px;flex:none}
+.a2u span{font:400 24px/1.2 var(--it);letter-spacing:-.04em}
+.ab2 .abvh{margin-top:120px}
+@media(max-width:900px){.ab2{padding-top:96px}.a2l{gap:72px}.a2c{grid-template-columns:1fr;gap:32px}.a2i img{margin:0;width:100%}.a2u span{font-size:20px}.a2u i{width:48px;height:48px}.ab2 .abvh{margin-top:72px}}
 </style>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -613,7 +638,8 @@ const archH=f=>`<section class="page"><div class="ptitle">${t('archive')}</div><
 const ABV=[['01','Clarity','I cut what does not help people finish their task. Fewer steps, plain words, one clear next action.','assets/portrait.jpg','#84826b'],['02','Access','Interfaces that work for everyone: WCAG 2.1 AA, Arabic and English, right to left and left to right.','assets/sabeely-14.jpg','#3d4a46'],['03','Craft','Design systems, tokens and details that stay consistent as products grow and teams change.','assets/nas2nas-14.jpg','#a4624a']];
 const ABVAR=[['٠١','الوضوح','أحذف كل ما لا يساعد الناس على إنهاء مهمتهم. خطوات أقل، وكلمات بسيطة، وخطوة تالية واضحة.','assets/portrait.jpg','#84826b'],['٠٢','الإتاحة','واجهات تعمل للجميع: معايير WCAG 2.1 AA، بالعربية والإنجليزية، من اليمين لليسار وبالعكس.','assets/sabeely-14.jpg','#3d4a46'],['٠٣','الإتقان','أنظمة تصميم ورموز وتفاصيل تبقى متسقة مع نمو المنتجات وتغيّر الفرق.','assets/nas2nas-14.jpg','#a4624a']];
 const ABWORK=['Product strategy','Digital experiences and dashboards','UX audits and benchmarking','Design systems and tokens','Accessibility, WCAG 2.1 AA','Arabic and English, RTL and LTR','UX writing'];
-const aboutH=f=>`<section class="page ab"><h1 class="abh">${AR?'أصمّم منتجات واضحة وسهلة الاستخدام، والأنظمة التي تقف خلفها.':'I design clear, accessible products and the systems behind them.'}</h1><div class="abg"><div class="abp"><img src="assets/portrait.jpg" alt="" onerror="this.remove()"></div><div class="abt"><div class="abb"><h3 class="up">${AR?'نبذة':'About me'}</h3><p>${t('aboutP')}</p></div>${(AR?SVAR:SV).map(([a,b])=>`<div class="abb"><h3 class="up">${a}</h3><p>${b}</p></div>`).join('')}<div class="abb"><h3 class="up">${AR?'ماذا أفعل':'What I do'}</h3><ol>${ABWORK.map((x,i)=>`<li><span>0${i+1}.</span> ${x}</li>`).join('')}</ol></div><div class="abb"><h3 class="up">${AR?'تابعني':'Elsewhere'}</h3><a class="ilk" href="https://www.behance.net/meliiigy">Behance ↗</a><br><a class="ilk" href="https://www.linkedin.com/in/meliiigy/">LinkedIn ↗</a></div></div></div><div class="abvh">${AR?'منهجي يقوده ثلاث قيم':'My approach is guided by three values'}</div><div class="abvs">${(AR?ABVAR:ABV).map(([n,t_,d,img,c])=>`<div class="abv" tabindex="0" style="--vc:${c}"><img src="${img}" alt="" onerror="this.remove()"><div class="vt"><span>${n}</span><b>${t_}</b></div><div class="vp"><p>${d}</p></div></div>`).join('')}</div></section>`;
+const ICS={"ds": "<path d=\"M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z\"/>", "ac": "<circle cx=\"10\" cy=\"4.5\" r=\"1.6\"/><path d=\"M4 7.5l6 1.2 6-1.2M10 8.7V12M7 17l3-5 3 5\"/>", "rtl": "<path d=\"M3 5h8M3 10h5M3 15h8\"/><path d=\"M17 7l-3 3 3 3\"/>", "ux": "<path d=\"M4 16l1-4 8-8 3 3-8 8zM11.5 5.5l3 3\"/>"};
+const aboutH=f=>`<section class="page ab2"><div class="a2l"><div class="a2c a2a"><div class="a2h"><span class="a2n">02</span><h1>${AR?'نبذة':'About me'}</h1><p class="a2p">${t('aboutP')}</p><div class="a2s">${(AR?[['4','مجالات'],['6','دراسات حالة'],['2','لغات']]:[['4','Industries'],['6','Case studies'],['2','Languages']]).map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div><div class="a2k"><img src="assets/nas2nas-1.jpg" alt="" onerror="this.remove()"><nav><a href="https://www.behance.net/meliiigy">Behance</a><a href="https://www.linkedin.com/in/meliiigy/">LinkedIn</a></nav></div></div><div class="a2i"><img src="assets/portrait.jpg" alt="" onerror="this.remove()"></div></div><div class="a2c a2f"><div class="a2h"><span class="a2n">03</span><h2>${AR?'التخصص':'Focus'}</h2></div><ul class="a2u">${[['ds',AR?'أنظمة التصميم والتوكنز':'Design systems and tokens','#2196ff'],['ac',AR?'إمكانية الوصول WCAG 2.1 AA':'Accessibility, WCAG 2.1 AA','#00c853'],['rtl',AR?'عربي وإنجليزي، RTL وLTR':'Arabic and English, RTL and LTR','#ffb300'],['ux',AR?'كتابة المحتوى وتجربة الاستخدام':'UX writing and audits','#ff3b30']].map(([k,x,c])=>`<li><i style="background:${c}"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICS[k]}</svg></i><span>${x}</span></li>`).join('')}</ul></div></div><div class="abvh">${AR?'منهجي يقوده ثلاث قيم':'My approach is guided by three values'}</div><div class="abvs">${(AR?ABVAR:ABV).map(([n,t_,d,img,c])=>`<div class="abv" tabindex="0" style="--vc:${c}"><img src="${img}" alt="" onerror="this.remove()"><div class="vt"><span>${n}</span><b>${t_}</b></div><div class="vp"><p>${d}</p></div></div>`).join('')}</div></section>`;
 const EMAIL='Mohamed.elmeliiggy@gmail.com',PHONE='+201006990837';
 const rowsH=(a)=>a.map(([k,v])=>`<div class="rrow"><span class="mut">${k}</span><span>${v}</span></div>`).join('');
 const resumeH=f=>`<section class="page long"><div class="ptitle">${t('resume')}</div><div class="lg">
