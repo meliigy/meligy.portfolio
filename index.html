@@ -6,7 +6,7 @@
 <title>Mohamed Elmeligy — Product & UX Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Mono&family=Mrs+Saint+Delafield&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>
 :root{--bg:#f8f6f2;--ink:#111;--mut:rgba(17,17,17,.5);--olive:#84826b;--ex:cubic-bezier(.87,0,.13,1);--ex2:cubic-bezier(.645,.045,.355,1);--p:16px;--cw:min(27.85vw,calc((100vh - 175px)*.8));--gap:8px}
@@ -562,6 +562,21 @@ body.pre .vcard .im{clip-path:none}
 @media(min-width:1100px) and (max-height:920px){.vintro .isub{display:none}}
 @media(min-width:1100px) and (max-height:760px){.vintro .iid{display:none}.vintro .ih1{font-size:clamp(24px,2.4vw,34px)}}
 @media(prefers-reduced-motion:reduce){.vpl{display:none}.vlead .l{opacity:1;transform:none}.vlab,.vbot,.vsd,.vvw{opacity:1}}
+
+/* typography (reference: oma-nolan): Switzer for display, Inter Tight for text and labels */
+:root{--sw:Switzer,'Inter Tight',Inter,'Helvetica Neue',Arial,sans-serif;--it:'Inter Tight',Inter,'Helvetica Neue',Arial,sans-serif}
+body{font-family:var(--it);font-size:16px;line-height:1.5;letter-spacing:0}
+h1,h2,h3,.ptitle,.stmt,.ct .em,.nextc h2,.chero h1,.ih1,.vtt,.inm strong,.voc b{font-family:var(--sw);font-weight:500}
+.ptitle{font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.04em}
+.chero h1,.nextc h2{letter-spacing:-.04em;line-height:.95}
+.ct .em{letter-spacing:-.04em}
+.stmt{font-size:clamp(26px,3.33vw,48px);line-height:1.4;letter-spacing:-.01em}
+.up,.meta,.cap,.rrow .mut,.rblk h3,.lks a,.nextc .mut,.lab,.cmeta,.ilk,.rrow>span:first-child.mut{font-family:var(--it);font-size:14px;line-height:1.5;letter-spacing:-.02em}
+.vh,.vpl,.vsd,.vvw,.vbot,.cback{font-family:var(--it)}
+.vintro .ih1{font-size:clamp(28px,2.9vw,46px);line-height:1.02}
+@media(max-width:1099px){.vintro .ih1{font-size:clamp(26px,6vw,40px)}}
+@media(max-width:800px){.ptitle{font-size:40px}.stmt{font-size:24px}}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .ptitle,html[lang=ar] .stmt,html[lang=ar] .ih1,html[lang=ar] .up,html[lang=ar] .meta,html[lang=ar] .cap{font-family:'IBM Plex Sans Arabic','Inter Tight',sans-serif;letter-spacing:0}
 </style>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
