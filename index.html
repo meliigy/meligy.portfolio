@@ -771,6 +771,24 @@ html[dir=rtl] .case.mo .dtp em s{transform-origin:100% 50%}
 #ast i{position:absolute;left:50%;top:0;width:3px;height:100%;margin-left:-1.5px;background:#fff;border-radius:2px}
 #ast i:nth-child(2){transform:rotate(60deg)}#ast i:nth-child(3){transform:rotate(120deg)}
 @media(max-width:800px){.case.mo .chero .hl{transform:translateX(calc(var(--sd,-1)*30vw))}.case.mo .chero h1 .ln>span{transform:translateX(calc(var(--sd,-1)*30vw))}.case.mo .rib{height:170vh}}
+/* motion v4: scroll-scrubbed stage (atera-style): the hero window shrinks to a point, the statement blurs in line by line and out again */
+.chs{position:absolute;inset:0}
+.cwash{display:none}
+@media(min-width:801px){
+.case.mo .chero{height:calc(100vh + var(--tr,170vh));z-index:1}
+.case.mo .chs{position:sticky;inset:auto;top:0;height:100vh;overflow:clip}
+.case.mo .cflow{margin-top:-46vh;z-index:2}
+.case.mo .chero .cimg{will-change:translate,scale}
+.case.mo .chero .cimg img{will-change:scale}
+.case.mo .cst{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(80vw,21em);max-width:none;margin:0;text-align:center;font-size:clamp(26px,3.3vw,64px);line-height:1.17;letter-spacing:-.035em;text-wrap:balance;pointer-events:none}
+}
+@media(max-width:800px){.chs{position:static;display:contents}}
+.case.mo .cwash{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--wo,0);background:radial-gradient(120% 78% at 50% 120%,color-mix(in srgb,var(--wc,var(--tone)) 52%,var(--bg)) 0%,color-mix(in srgb,var(--wc,var(--tone)) 21%,var(--bg)) 44%,transparent 80%)}
+.case.mo .cwash::after{content:'';position:absolute;top:-8%;bottom:-8%;left:30%;width:12vw;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);filter:blur(34px);-webkit-mask:linear-gradient(transparent,#000 22%,#000 72%,transparent);mask:linear-gradient(transparent,#000 22%,#000 72%,transparent)}
+:root[data-theme=dark] .case.mo .cwash::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent)}
+.case.mo .lw{display:inline-block}
+.case.mo .chero .cmeta{transition:none}
+@media print{.case.mo .lw{opacity:1!important;filter:none!important}.case.mo .chs{position:static}.case.mo .chero{height:auto}}
 </style>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -876,12 +894,12 @@ SC('reflection','Reflection','Reflection','What I would carry forward','k-ink',l
 const scenes=NAS?nasScenes():stdScenes();
 const bk='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>';
 const nav=`<nav class="cnav" aria-label="${L('Case study sections','أقسام دراسة الحالة')}"><button type="button" class="cb" data-back>${bk}<span>${L('Back','رجوع')}</span></button><i class="cs"></i>${ids.map(([id,lb],i)=>`<button type="button" data-sec="${id}"${i?'':' aria-current="true"'}>${lb}</button>`).join('')}</nav>`;
-return `<section class="case" style="height:auto;--tone:${p.tone};--dk:${NAS?'#04301a':'#111'}"><div class="chero"><div class="cimg" id="chimg" style="--tone:${p.tone}">${im(p,1)}<span class="lab">01</span></div><h1>${wrap(p.n.toLowerCase().replace(/ (\S+)$/,'<br>$1'))}</h1><div class="cmeta"><div>${F(p,'tag')}<br>${p.yr}</div><div>${F(p,'role')}<br>${F(p,'disc')}</div></div></div>
+return `<section class="case" style="height:auto;--tone:${p.tone};--dk:${NAS?'#04301a':'#111'}"><div class="chero"><div class="chs"><div class="cimg" id="chimg" style="--tone:${p.tone}">${im(p,1)}<span class="lab">01</span></div><h1>${wrap(p.n.toLowerCase().replace(/ (\S+)$/,'<br>$1'))}</h1><div class="cmeta"><div>${F(p,'tag')}<br>${p.yr}</div><div>${F(p,'role')}<br>${F(p,'disc')}</div></div></div></div>
 <div class="cflow v2"><div class="spro"><i id="spb"></i></div>${intro}${scenes.join('')}<section class="scn snx"><div class="cnext"><span class="mut up">${t('next')}</span><a class="cnl" data-go="#/work/${nx.s}" href="#/work/${nx.s}"><h2>${nx.n.toLowerCase()}</h2><span class="cimg cnt" style="--tone:${nx.tone}">${im(nx,1)}</span></a></div></section>${f?'':nav}</div></section>`};
 const pageFor=(h,f)=>{const [,a,b]=h.replace(/^#/,'').split('/');let p;if(a==='about')return aboutH(f);if(a==='resume')return resumeH(f);if(a==='playground')return playH(f);if(a==='contact')return contactH(f);if(a==='archive')return archH(f);if(a==='work'&&(p=find(b))){const h=caseH(p,f);return f?h.replace(/<div class="cflow[^"]*"[\s\S]*<\/section>$/,'</section>').replace(/(<section class="case" style="height:)[^;"]*/,'$1100vh'):h}return homeH(f)};
 const norm=h=>{const x=(h||'').replace(/^#/,'');const [,a,b]=x.split('/');if(['about','archive','resume','playground','contact'].includes(a))return '#/'+a;if(a==='work'&&find(b))return '#/work/'+b;return '#/'};
 let cur=norm(location.hash),lenis,busy=false,ign=null,railX=0,mvOn=false;
-try{lenis=new Lenis({lerp:.09});(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0)}catch(e){}
+try{lenis=new Lenis({lerp:.075,wheelMultiplier:.9});(function r(t){lenis.raf(t);requestAnimationFrame(r)})(0)}catch(e){}
 const app=$('#app'),hdr=$('#hdr'),mv=$('#mv');
 function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});$$('.rv,.ln',app).forEach(el=>io.observe(el))}
 function navInd(el){const i=$('#nvi',hdr);if(!i)return;if(!el){i.style.opacity=0;return}i.style.opacity=1;i.style.width=el.offsetWidth+'px';i.style.transform=`translateX(${el.offsetLeft}px)`}
@@ -897,6 +915,46 @@ const spy=()=>{if(!document.body.contains(nv)){removeEventListener('scroll',spy)
 window.__cspy=spy;addEventListener('scroll',spy,{passive:true});spy()}
 /* motion v3 */
 function splitWords(el){let k=0;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const m=document.createElement('span');m.className='mw';const i=document.createElement('span');i.className='mi';i.style.setProperty('--i',k++);i.textContent=t;m.append(i);f.append(m)});n.replaceWith(f)});el.classList.add('ws')}
+/* v4: one damped loop drives the hero stage and every scrubbed line of text */
+function lwords(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],out=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const s=document.createElement('span');s.className='lw';s.style.opacity='0';s.style.filter='blur(10px)';s.textContent=t;out.push(s);f.append(s)});n.replaceWith(f)});return out}
+function mountScrub(cs,cf,off,wide){
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),rp=(v,a,b)=>cl((v-a)/(b-a),0,1),ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const hero=$('.chero',cs),stage=wide?$('.chs',hero):null,pic0=stage&&$('.cimg',stage),pic=pic0&&pic0.querySelector('img'),h1=stage&&$('h1',stage),meta=stage&&$('.cmeta',stage),lns=h1?[...$$('.ln',h1)]:[];
+const T=[];let st=null;
+const add=(el,isHero)=>{const w=lwords(el);if(!w.length)return null;el.classList.remove('rv');const it={el,w,n:0,v:[],o:[],L:[],vis:!isHero,hero:isHero};T.push(it);return it};
+$$('.sbig,.sp,.sub,.shn h4,.cnl h2',cf).forEach(el=>add(el,false));
+const sm=$('.stmt',cf);
+if(sm){if(stage){sm.classList.add('cst');stage.append(sm);st=add(sm,true)}else add(sm,false)}
+if(pic){const pc=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(pic,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]),w=(mx-mn+6)*(mx-mn+6);r+=d[i]*w;g+=d[i+1]*w;b+=d[i+2]*w;n+=w}cs.style.setProperty('--wc','rgb('+(r/n|0)+','+(g/n|0)+','+(b/n|0)+')')}catch(_){}};pic.complete&&pic.naturalWidth?pc():pic.addEventListener('load',pc,{once:true})}
+let wash=null;if(stage){wash=document.createElement('div');wash.className='cwash';wash.setAttribute('aria-hidden','true');cs.prepend(wash)}
+const meas=it=>{const r0=it.el.getBoundingClientRect().top;let li=-1,ly=-1e9;it.L=[];it.o=[];it.w.forEach(s=>{const y=s.getBoundingClientRect().top-r0;if(y-ly>Math.max(4,s.offsetHeight*.5)){li++;ly=y;it.L.push([]);it.o.push(y)}s._l=li;it.L[li].push(s)});it.n=li+1;while(it.v.length<it.n)it.v.push(0);it.v.length=it.n};
+let tx=0,ty=0;const geo=()=>{if(!pic0)return;tx=innerWidth/2-(pic0.offsetLeft+pic0.offsetWidth/2);ty=innerHeight/2-(pic0.offsetTop+pic0.offsetHeight/2)};
+const paint=(ws,v)=>{const b=(1-v)*(1-v)*10,f=v>.995?'none':'blur('+b.toFixed(2)+'px)';for(let i=0;i<ws.length;i++){ws[i].style.opacity=v>.995?'1':v.toFixed(3);ws[i].style.filter=f}};
+const setL=(el,a,b)=>{el.style.opacity=a>.995?'1':a.toFixed(3);el.style.filter=b>.15?'blur('+b.toFixed(2)+'px)':'none'};
+let raf=0,last=0,idle=0,hp=-1,sy=-1,lp=-9;
+function hero_(P){if(Math.abs(P-lp)<.0002)return;lp=P;
+const e=ez(rp(P,0,.36)),s=1-.97*e;
+pic0.style.translate=(tx*e).toFixed(1)+'px '+(ty*e).toFixed(1)+'px';pic0.style.scale=s.toFixed(4);pic0.style.borderRadius=(e*260).toFixed(1)+'px';pic0.style.opacity=(1-rp(P,.31,.37)).toFixed(3);
+if(pic)pic.style.scale=Math.pow(s,-.42).toFixed(4);
+const n=lns.length;lns.forEach((l,i)=>{const d=(n-1-i)*.03,o=ez(rp(P,d,d+.14));setL(l,1-o,o*14)});
+if(meta){const o=ez(rp(P,0,.12));setL(meta,1-o,o*10)}
+if(st&&st.n){const n=st.n;for(let i=0;i<n;i++){const a=.26+i*.04,d=.56+(n-1-i)*.03,v=ez(rp(P,a,a+.12))*(1-ez(rp(P,d,d+.12)));if(Math.abs(v-st.v[i])>.002||v===0||v===1){st.v[i]=v;paint(st.L[i],v)}}}
+if(wash)wash.style.setProperty('--wo',(ez(rp(P,.5,.88))*(1-.75*rp(P,1,1+1.3*innerHeight/Math.max(1,hero.offsetHeight-innerHeight)))).toFixed(3))}
+function frame(now){raf=0;const dt=Math.min(80,last?now-last:16);last=now;const vh=innerHeight;let moving=false;
+if(stage){const tr=Math.max(1,hero.offsetHeight-vh),pt=cl(-hero.getBoundingClientRect().top/tr,0,3);if(hp<0)hp=pt;else{hp+=(pt-hp)*(1-Math.exp(-dt/85));if(Math.abs(pt-hp)<.0005)hp=pt;else moving=true}hero_(hp)}
+const a=1-Math.exp(-dt/105);
+for(let k=0;k<T.length;k++){const it=T[k];if(it.hero||!it.vis||!it.n)continue;const top=it.el.getBoundingClientRect().top;
+for(let i=0;i<it.n;i++){const y=top+it.o[i],tg=cl((vh*.94-y-i*10)/(vh*.17),0,1);let v=it.v[i];if(v===tg)continue;v+=(tg-v)*a;if(Math.abs(tg-v)<.004)v=tg;else moving=true;it.v[i]=v;paint(it.L[i],v)}}
+const y=scrollY;if(y!==sy){sy=y;moving=true}
+idle=moving?0:idle+1;if(idle<3)raf=requestAnimationFrame(frame)}
+const wake=()=>{idle=0;if(!raf){last=0;raf=requestAnimationFrame(frame)}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const it=e.target._it;if(it){it.vis=e.isIntersecting;if(it.vis)wake()}}),{rootMargin:'35% 0px 35% 0px'});
+T.forEach(it=>{if(!it.hero){it.el._it=it;io.observe(it.el)}});
+const remeasure=()=>{T.forEach(meas);geo();lp=-9;wake()};let rt=0;const onrs=()=>{clearTimeout(rt);rt=setTimeout(remeasure,160)};
+const safe=()=>{T.forEach(it=>it.w.forEach(w=>{w.style.opacity='1';w.style.filter='none'}));if(pic0){pic0.style.cssText='';if(pic)pic.style.scale=''}};
+try{remeasure();document.fonts&&document.fonts.ready&&document.fonts.ready.then(()=>{try{remeasure()}catch(_){safe()}});addEventListener('scroll',wake,{passive:true});addEventListener('resize',onrs)}catch(e){safe()}
+off.push(()=>{cancelAnimationFrame(raf);clearTimeout(rt);io.disconnect();removeEventListener('scroll',wake);removeEventListener('resize',onrs);wash&&wash.remove()});
+if(meta)setTimeout(()=>{meta.style.transition='none'},2400)}
 function mountMotion(){
 (window.__moOff||[]).forEach(f=>{try{f()}catch(_){}});window.__moOff=[];const off=window.__moOff;const fc=window.__fromCard;window.__fromCard=false;
 const cs=$('.case',app),cf=cs&&$('.cflow.v2',cs);if(!cs||!cf)return;
@@ -909,7 +967,7 @@ if(parts.length){const letters=parts.length===1&&!AR&&!/[\s&<]/.test(parts[0]);
 h1.innerHTML=parts.map((t,li)=>`<span class="ln${letters?' lt':''}" style="--sd:${li%2?1:-1}"><span>${letters?[...t].map((c,i)=>`<span class="hl" style="--i:${i};--sd:${i%2?1:-1}">${c}</span>`).join(''):t}</span></span>`).join('')}}
 requestAnimationFrame(()=>requestAnimationFrame(()=>cs.classList.add('hi')));
 /* headings */
-$$('.sbig,.shn h4,.stmt,.cnl h2',cf).forEach(el=>{splitWords(el);if(!el.classList.contains('rv')&&!el.closest('.rv'))el.classList.add('rv')});
+try{mountScrub(cs,cf,off,innerWidth>800)}catch(err){console.warn('scrub',err)}
 /* groups: the container is watched (a clipped child never reports as visible), children wipe up in turn, stats count up */
 const groups=[...$$('.pg,.gl,.tl,.st,.sts,.dts,.swt,.cq,.cchk',cf)];
 groups.forEach(g=>{if(g.matches('.swt'))g.classList.remove('rv');[...g.children].forEach((c,i)=>{c.style.setProperty('--i',i);c.classList.remove('rv');c.classList.add('gi')})});
