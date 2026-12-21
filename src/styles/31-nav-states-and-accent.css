@@ -1,0 +1,84 @@
+/* Wordmark logo, nav selected / hover states, accent colour. */
+/* logo: wordmark only */
+.nv-av {
+  display: none !important;
+}
+.nv-wm {
+  display: block !important;
+}
+/* nav: selected vs hover */
+.nv-links a.a {
+  font-weight: 600;
+}
+.nv-links a.a::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+/* nav while menu is open (olive bg): dark text; hover = underline, selected = bold + dot */
+.hdr.mopen .nv-links a,
+.hdr.mopen .nv-menu,
+.hdr.mopen .nv-theme {
+  color: #111;
+}
+.hdr.mopen .nv-ind {
+  display: none;
+}
+.hdr.mopen .nv-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+  background: transparent !important;
+}
+.hdr.mopen .nv-links a.a::after {
+  background: #111;
+}
+.hdr.mopen .nv-menu:hover,
+.hdr.mopen .nv-theme:hover {
+  background: rgba(17, 17, 17, 0.2) !important;
+}
+.hdr.mopen .nv-menu,
+.hdr.mopen .nv-theme {
+  background: rgba(17, 17, 17, 0.1);
+}
+.hdr.mopen .nv-cta {
+  background: #111 !important;
+  color: #fff !important;
+}
+.hdr.mopen .nv-wm {
+  background: #111;
+}
+/* accent: one colour, ~5% of the surface (focus, selected dot, progress, selection) */
+:root {
+  --ac: #c93d1f;
+}
+.nv-links a.a::after {
+  background: var(--ac);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ac);
+}
+.spro i {
+  background: var(--ac);
+}
+::selection {
+  background: var(--ac);
+  color: #fff;
+}
+@media (min-width: 1101px) and (max-width: 1799px) {
+  .home {
+    --cw: min(30vw, calc((100vh - 136px - var(--ih)) * 0.8));
+  }
+}

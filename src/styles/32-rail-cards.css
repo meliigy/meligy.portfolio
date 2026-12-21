@@ -1,0 +1,64 @@
+/* Project cards in the Rail view. */
+/* project cards: ~3 visible + a peek of the 4th; height adapts to the viewport */
+@media (min-width: 601px) {
+  .home {
+    --cw: calc((100vw - 32px) * 0.44);
+  }
+  .home:not(.gridv) .rail .card .im {
+    aspect-ratio: auto;
+    height: min(calc(var(--cw) * 1.25), calc(100vh - 150px - var(--ih)));
+  }
+}
+@media (min-width: 601px) and (max-height: 780px) {
+  .home {
+    --ih: 215px;
+  }
+  .ib {
+    height: 36px;
+  }
+}
+.rail .card .im .in img {
+  object-position: 50% 38%;
+  transform: translateX(calc(var(--pv, 0) * 1px)) scale(1.15);
+  will-change: transform;
+}
+.rail .card:hover .im .in img {
+  transform: translateX(calc(var(--pv, 0) * 1px)) scale(1.15);
+}
+@media (min-width: 601px) and (min-height: 781px) and (max-width: 1100px) {
+  .home {
+    --ih: 330px;
+  }
+}
+
+/* less hero copy so project cards get more height */
+@media (min-width: 601px) and (max-width: 1799px) {
+  .home {
+    --ih: 292px;
+  }
+}
+@media (min-width: 768px) {
+  .home {
+    --cw: calc((100vw - 32px) * 0.366);
+  }
+}
+@media (min-width: 1025px) {
+  .home {
+    --cw: calc((100vw - 32px) * 0.2874 - 8px);
+  }
+}
+@media (min-width: 601px) and (max-height: 780px) and (max-width: 1799px) {
+  .home {
+    --ih: 230px;
+  }
+}
+@media (min-width: 601px) and (min-height: 781px) and (max-width: 1100px) {
+  .home {
+    --ih: 330px;
+  }
+}
+@media (min-width: 601px) {
+  .home:not(.gridv) .rail .card .im {
+    height: min(calc(var(--cw) * 1.25), calc(100vh - 166px - var(--ih)));
+  }
+}

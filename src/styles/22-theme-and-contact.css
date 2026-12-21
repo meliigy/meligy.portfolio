@@ -1,0 +1,87 @@
+/* Dark-mode toggle and Contact dialog. */
+/* theme toggle: single round button, sun morphs to moon */
+.nv-theme {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin-inline: 6px 0;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--ink);
+  transition:
+    background 0.3s,
+    transform 0.5s var(--ex);
+}
+.nv-theme:hover {
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.nv-theme:active {
+  transform: scale(0.92);
+}
+.nv-theme svg {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  transition: transform 0.7s var(--ex);
+}
+.nv-theme .cc {
+  transition: r 0.7s var(--ex);
+}
+.nv-theme .mc {
+  transition:
+    cx 0.7s var(--ex),
+    cy 0.7s var(--ex),
+    r 0.7s var(--ex);
+}
+.nv-theme .rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.7s var(--ex),
+    opacity 0.4s;
+}
+[data-theme='dark'] .nv-theme .cc {
+  r: 8px;
+}
+[data-theme='dark'] .nv-theme .mc {
+  cx: 17px;
+  cy: 7.5px;
+  r: 6.6px;
+}
+[data-theme='dark'] .nv-theme .rays {
+  transform: scale(0.3);
+  opacity: 0;
+}
+.nv-theme b,
+.nv-theme .sun,
+.nv-theme .moon {
+  display: none;
+}
+
+/* contact */
+.ct .lks {
+  display: block;
+  margin-top: 72px;
+  max-width: 720px;
+  font-size: inherit;
+}
+.ct .lks a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  transition: padding 0.4s var(--ex);
+}
+.ct .lks a:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.ct .lks a:hover {
+  padding-inline: 12px;
+}

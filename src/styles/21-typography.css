@@ -1,0 +1,130 @@
+/* Type scale and sizes. */
+/* typography + sizes matched to the reference (Inter / JetBrains Mono, 104px display) */
+.ptitle {
+  font-size: clamp(52px, 5.45vw, 104px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  top: 76px;
+}
+.up,
+.meta,
+.cap,
+.rrow .mut,
+.rblk h3,
+.lks a,
+.nextc .mut,
+.lab,
+.cmeta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.nav {
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+.nv-links a,
+.nv-menu,
+.nv-cta {
+  font-weight: 500;
+}
+.lead,
+.stmt {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-size: 24px;
+  line-height: 1.4;
+}
+.chero h1,
+.nextc h2,
+.ct .em {
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.rrow,
+.pgc p,
+.acc p {
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+}
+.it button {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.rrow > span:first-child.mut {
+  font-size: 14px;
+}
+html[lang='ar'] .ptitle,
+html[lang='ar'] .chero h1 {
+  letter-spacing: 0;
+}
+@media (max-width: 800px) {
+  .ptitle {
+    font-size: 44px;
+  }
+}
+
+/* home intro (small) */
+.itx p {
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  max-width: 44ch;
+}
+.ilk {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s;
+}
+.ilk:hover {
+  opacity: 0.55;
+}
+@media (max-width: 800px) {
+  .itx p {
+    font-size: 13px;
+  }
+}
+.hdual {
+  position: absolute;
+  inset: 0;
+}
+.hdual > .home {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.tile .hdual .hr {
+  width: 100%;
+  opacity: 1;
+  transition: opacity 0.5s;
+}
+.tile .hdual .gridv {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.tile.gm .hdual .hr {
+  opacity: 0;
+}
+.tile.gm .hdual .gridv {
+  opacity: 1;
+  pointer-events: auto;
+}
+#mv.nobg::before {
+  transition: none !important;
+  opacity: 0 !important;
+}
+#mv.fl {
+  --ex: cubic-bezier(0.65, 0, 0.35, 1);
+}

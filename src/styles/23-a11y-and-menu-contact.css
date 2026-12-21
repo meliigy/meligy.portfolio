@@ -1,0 +1,99 @@
+/* Focus styles and the Menu contact row. */
+/* a11y */
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.card:focus-visible {
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.ct .em,
+.nextc h2 {
+  overflow-wrap: anywhere;
+}
+/* menu contact row */
+.mvsoc {
+  position: absolute;
+  z-index: 3;
+  left: 12vw;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.5s var(--ex2);
+}
+.mvsoc.in {
+  opacity: 1;
+  transition-delay: 0.45s;
+}
+.mvsoc small {
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.7;
+  letter-spacing: 0;
+}
+.mvsoc div {
+  display: flex;
+  gap: 10px;
+}
+.mvsoc a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.3s var(--ex);
+}
+.mvsoc a:hover {
+  background: #fff;
+  color: #111;
+  border-color: #fff;
+}
+.mvsoc a:active {
+  transform: scale(0.93);
+}
+.mvsoc a.off {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.mvsoc a.off:hover {
+  background: none;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.mvsoc svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 800px) {
+  .mvsoc {
+    left: 16px;
+  }
+}

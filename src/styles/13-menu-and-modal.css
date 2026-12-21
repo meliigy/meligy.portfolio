@@ -1,0 +1,245 @@
+/* Menu overlay and contact modal. */
+/* menu view */
+#mv {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--olive);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s var(--ex2),
+    visibility 0s 0.5s;
+}
+#mv.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s var(--ex2);
+}
+.tile {
+  position: fixed;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  transition:
+    left 0.95s var(--ex),
+    top 0.95s var(--ex),
+    width 0.95s var(--ex),
+    height 0.95s var(--ex),
+    transform 0.95s var(--ex);
+}
+.tile .face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  transform-origin: 0 0;
+  transition: transform 0.95s var(--ex);
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+.tile .face .home,
+.tile .face .page,
+.tile .face .case {
+  height: 100vh;
+  overflow: hidden;
+}
+/* modal */
+#cm {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+}
+#cm .bk {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  transition: opacity 0.8s var(--ex2);
+}
+#cm .pn {
+  position: absolute;
+  left: 15.5vw;
+  width: 69.5vw;
+  top: 21vh;
+  bottom: 0;
+  background: #7c9870;
+  color: #1b2418;
+  transform: translateY(105%);
+  transition:
+    transform 1s var(--ex),
+    background 0.7s var(--ex2);
+  overflow-y: auto;
+  padding: 28px 28px 40px;
+}
+#cm.t .pn {
+  background: #46563c;
+  color: #c8d6bc;
+}
+#cm.open {
+  visibility: visible;
+}
+#cm.open .bk {
+  opacity: 1;
+}
+#cm.open .pn {
+  transform: none;
+}
+#cm .tabs {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  line-height: 12px;
+}
+#cm .tabs button {
+  opacity: 0.5;
+  text-transform: none;
+  transition: opacity 0.3s;
+}
+#cm .tabs button.a {
+  opacity: 1;
+}
+#cm .cl {
+  position: absolute;
+  inset-inline-end: 28px;
+  top: 28px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+#cm h2 {
+  font-size: 6.5vw;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  font-weight: 400;
+  margin-top: 42px;
+  height: 13vw;
+  overflow: hidden;
+}
+#cm h2 span {
+  display: block;
+  transition: transform 0.8s var(--ex);
+}
+#cm .sub {
+  position: absolute;
+  inset-inline-start: calc(50% + 40px);
+  top: 92px;
+  font-size: 12px;
+  line-height: 14px;
+  max-width: 200px;
+}
+#cm .form {
+  border-top: 1px solid currentColor;
+  margin-top: 20px;
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  font-size: 12px;
+  line-height: 14px;
+}
+#cm .form .lead {
+  grid-column: 1/2;
+}
+#cm .grp {
+  grid-column: 2/5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-bottom: 36px;
+}
+#cm .grp > span {
+  opacity: 0.6;
+}
+#cm label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  line-height: 15px;
+}
+#cm label input {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  flex: none;
+}
+#cm label input:checked {
+  background: currentColor;
+}
+#cm .fld {
+  grid-column: 2/5;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.25);
+  padding: 10px 0;
+}
+#cm .fld input,
+#cm .fld textarea {
+  background: none;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  resize: none;
+}
+#cm .fld input::placeholder,
+#cm .fld textarea::placeholder {
+  color: inherit;
+  opacity: 0.45;
+}
+#cm .send {
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  grid-column: 4/5;
+  margin-top: 10px;
+}
+@media (max-width: 800px) {
+  :root {
+    --cw: 78vw;
+  }
+  .hdr {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .hdr .col2 {
+    display: none;
+  }
+  .ptitle {
+    font-size: 44px;
+    line-height: 46px;
+  }
+  #cm .pn {
+    left: 3vw;
+    width: 94vw;
+  }
+  #cm h2 {
+    font-size: 12vw;
+    height: 24vw;
+  }
+  .chero h1 {
+    font-size: 12vw;
+    max-width: 90vw;
+  }
+  .stmt {
+    font-size: 5vw;
+  }
+  .acc {
+    left: var(--p);
+    top: 60vh;
+  }
+  .aport {
+    width: 50vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

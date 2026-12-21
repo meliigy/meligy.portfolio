@@ -1,0 +1,417 @@
+/* Home Fan view (curved wall of panels). */
+/* ---- home: wheel view (reference) ---- */
+:root {
+  --sw: Switzer, Inter, 'Helvetica Neue', Arial, sans-serif;
+}
+.vh,
+.vpl {
+  font-family: var(--sw);
+}
+.vh {
+  position: relative;
+  background: var(--bg);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+}
+.fan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  --K: 6;
+}
+.fcard.card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  cursor: pointer;
+  --hv: 0;
+}
+.fcard .cap {
+  display: none;
+}
+.fcard .bk {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+/* a panel is K thin vertical slices: each one is turned a little more than its neighbour, so the picture bends like a piece of a curved wall */
+.fcard .im {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  transform-style: preserve-3d;
+  --dk: 0;
+  --cv: 0;
+}
+.fcard .im::before {
+  content: '';
+  position: absolute;
+  inset: 0 5%;
+  transform: translateZ(-2px);
+  box-shadow: 0 28px 46px -28px rgba(17, 17, 17, 0.55);
+}
+[data-theme='dark'] .fcard .im::before {
+  box-shadow: 0 28px 46px -28px rgba(0, 0, 0, 0.85);
+}
+.fan .fcard.card .im,
+[data-theme='dark'] .fan .fcard.card .im {
+  background: none;
+}
+.fcard .in {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+  background: var(--tone) var(--bg, none) center/cover no-repeat;
+}
+.fcard .in::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0b0d10;
+  opacity: var(--dk);
+}
+.fcard .in img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fcard.fl .in {
+  visibility: visible;
+}
+.fcard.fl .sl {
+  visibility: hidden;
+}
+.fcard .sl {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--k) * var(--cw) / var(--K));
+  width: calc(var(--cw) / var(--K) + 3px);
+  overflow: hidden;
+  background: var(--tone) var(--bg, none) no-repeat;
+  background-size: var(--cw) var(--ch);
+  background-position: calc(var(--k) * var(--cw) / var(--K) * -1) 0;
+  backface-visibility: hidden;
+  transform: translate3d(calc(var(--dx) * var(--cv) * var(--cv)), 0, calc(var(--z) * var(--cv)))
+    rotateY(calc(var(--b) * var(--cv) * 1deg));
+}
+.fcard .sl::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0b0d10;
+  opacity: calc(var(--dk) + var(--sh) * var(--cv));
+}
+.fcard.out .bk {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.fcard.out .im {
+  clip-path: none !important;
+}
+.fcard:focus-visible {
+  outline: none;
+}
+.fcard:focus-visible .im {
+  outline: 2px solid var(--ac);
+  outline-offset: 4px;
+}
+body.pre .fcard .im {
+  clip-path: none;
+}
+.vcap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3000;
+  pointer-events: none;
+  font: 500 13px/1.3 var(--sw);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.8s 0.6s;
+  white-space: nowrap;
+}
+.vh.go .vcap,
+.vh.go .vbot,
+.vh.go .vsd {
+  opacity: 1;
+}
+.vcap .vt {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  transition: opacity 0.17s;
+}
+.vcap .vt.sw {
+  opacity: 0;
+}
+.vcap .vn {
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+.vcap b {
+  font-weight: 500;
+}
+.vcap i {
+  font-style: normal;
+  color: var(--mut);
+}
+.vbot {
+  position: absolute;
+  right: 32px;
+  bottom: 32px;
+  z-index: 3000;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  opacity: 0;
+  transition: opacity 0.8s 0.5s;
+}
+.vsd {
+  position: relative;
+  z-index: 3000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 13px/1 var(--sw);
+  opacity: 0;
+  transition:
+    opacity 0.8s 0.5s,
+    background 0.25s;
+}
+.vsd:hover {
+  background: color-mix(in srgb, var(--ink) 13%, transparent);
+}
+.vsd .x {
+  display: inline;
+}
+.vsd .w {
+  display: none;
+}
+.vsd.on .x {
+  display: none;
+}
+.vsd.on .w {
+  display: inline;
+}
+.vvw {
+  position: fixed;
+  right: var(--p, 32px);
+  top: 76px;
+  z-index: 3000;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  font: 500 13px/1 var(--sw);
+}
+.vvw button {
+  border: 0;
+  background: none;
+  height: 26px;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: var(--mut);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.vvw button:hover {
+  color: var(--ink);
+}
+.vvw button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.vctl {
+  position: fixed;
+  right: var(--p, 32px);
+  top: 76px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vctl .vvw,
+.vctl .vsd {
+  position: static;
+}
+.vctl .vsd {
+  height: 32px;
+}
+
+.vpl {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.vpl.out {
+  transform: translateY(-100%);
+}
+.vpl.out .vor {
+  opacity: 0;
+}
+.vor {
+  position: relative;
+  width: 50vmin;
+  height: 50vmin;
+}
+.vorb {
+  position: absolute;
+  inset: 0;
+}
+.vot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13vmin;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  opacity: 0;
+}
+.vot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.voc {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.voc b {
+  font-size: clamp(48px, 10vmin, 140px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.voc span {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  opacity: 0.6;
+}
+@media (min-width: 1100px) {
+  .vbot {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 1099px) {
+  .vbot {
+    right: 24px;
+    bottom: 24px;
+  }
+  .vbot .vcr,
+  .vbot .vyr {
+    display: none;
+  }
+  .vctl {
+    right: 24px;
+  }
+  .vcap {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .vcap .vn {
+    display: none;
+  }
+}
+@media (max-width: 1099px) {
+  .vvw,
+  .vctl .vvw {
+    position: fixed;
+    top: auto;
+    bottom: 16px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg);
+    box-shadow: 0 2px 14px rgba(17, 17, 17, 0.16);
+  }
+}
+.cback {
+  position: fixed;
+  left: var(--p);
+  top: 76px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--ink);
+  font: 500 14px/1 var(--sw, Inter, sans-serif);
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.cback:hover {
+  background: rgba(17, 17, 17, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vpl {
+    display: none;
+  }
+  .vcap,
+  .vbot,
+  .vsd,
+  .vvw {
+    opacity: 1;
+  }
+}

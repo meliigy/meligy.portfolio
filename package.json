@@ -1,0 +1,28 @@
+{
+  "name": "meligy-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mohamed Elmeligy portfolio: source files and build",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "build:artifact": "node build/build.mjs --target=artifact",
+    "preview": "node tools/serve.mjs dist 8080",
+    "og": "python3 tools/make_og.py",
+    "format": "prettier --write \"src/**/*.{js,css}\""
+  },
+  "dependencies": {
+    "@carrot-kpi/switzer-font": "0.1.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
+    "@fontsource/inter-tight": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/mrs-saint-delafield": "5.3.1",
+    "esbuild": "0.28.2",
+    "lenis": "1.1.13",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

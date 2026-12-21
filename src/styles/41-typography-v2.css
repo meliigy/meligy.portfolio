@@ -1,0 +1,85 @@
+/* Type: Switzer for display, Inter Tight for text. */
+/* typography (reference: oma-nolan): Switzer for display, Inter Tight for text and labels */
+:root {
+  --sw: Switzer, 'Inter Tight', Inter, 'Helvetica Neue', Arial, sans-serif;
+  --it: 'Inter Tight', Inter, 'Helvetica Neue', Arial, sans-serif;
+}
+body {
+  font-family: var(--it);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+h1,
+h2,
+h3,
+.ptitle,
+.stmt,
+.ct .em,
+.nextc h2,
+.chero h1,
+.voc b {
+  font-family: var(--sw);
+  font-weight: 500;
+}
+.ptitle {
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.chero h1,
+.nextc h2 {
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.ct .em {
+  letter-spacing: -0.04em;
+}
+.stmt {
+  font-size: clamp(26px, 3.33vw, 48px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.up,
+.meta,
+.cap,
+.rrow .mut,
+.rblk h3,
+.lks a,
+.nextc .mut,
+.lab,
+.cmeta,
+.ilk,
+.rrow > span:first-child.mut {
+  font-family: var(--it);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+.vh,
+.vpl,
+.vsd,
+.vvw,
+.vbot,
+.cback {
+  font-family: var(--it);
+}
+@media (max-width: 800px) {
+  .ptitle {
+    font-size: 40px;
+  }
+  .stmt {
+    font-size: 24px;
+  }
+}
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3,
+html[lang='ar'] .ptitle,
+html[lang='ar'] .stmt,
+html[lang='ar'] .up,
+html[lang='ar'] .meta,
+html[lang='ar'] .cap {
+  font-family: 'IBM Plex Sans Arabic', 'Inter Tight', sans-serif;
+  letter-spacing: 0;
+}

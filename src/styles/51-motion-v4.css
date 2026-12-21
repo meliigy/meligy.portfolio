@@ -1,0 +1,82 @@
+/* Motion layer 2: scroll-scrubbed hero. */
+/* motion v4: scroll-scrubbed stage (atera-style): the hero window shrinks to a point, the statement blurs in line by line and out again */
+.chs {
+  position: absolute;
+  inset: 0;
+}
+@media (min-width: 801px) {
+  .case.mo .chero {
+    height: calc(100vh + var(--tr, 170vh));
+    z-index: 1;
+  }
+  .case.mo .chs {
+    position: sticky;
+    inset: auto;
+    top: 0;
+    height: 100vh;
+    overflow: clip;
+  }
+  .case.mo .cflow {
+    margin-top: -28vh;
+    z-index: 2;
+    background: var(--bg);
+  }
+  .case.mo .chero .cimg {
+    will-change: translate, scale;
+  }
+  .case.mo .chero .cimg img {
+    will-change: scale;
+  }
+  .case.mo .cst {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: min(80vw, 21em);
+    max-width: none;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(26px, 3.3vw, 64px);
+    line-height: 1.17;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    pointer-events: none;
+  }
+}
+@media (max-width: 800px) {
+  .chs {
+    position: static;
+    display: contents;
+  }
+}
+:root[data-theme='dark'] .case.mo .lw {
+  display: inline-block;
+}
+.case.mo .chero .cmeta {
+  transition: none;
+}
+@media print {
+  .case.mo .lw {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  .case.mo .chs {
+    position: static;
+  }
+  .case.mo .chero {
+    height: auto;
+  }
+}
+
+/* ===== personal intro: photo, who, short bio ===== */
+/* rail: photo on the left, text column on the right */
+/* fan: bottom-left block */
+
+#app .page {
+  overflow-x: clip;
+}
+#app a,
+#app img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}

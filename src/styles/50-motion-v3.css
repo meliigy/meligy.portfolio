@@ -1,0 +1,351 @@
+/* Motion layer 1: split headings, ribbon, bands. */
+/* motion v3: type from opposite sides + arc ribbon (Trionn), word drop + column wipe (Visionary) */
+@property --w1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@property --w2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@property --w3 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@property --w4 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+:root {
+  --mx: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rib {
+  display: none;
+}
+.case.mo {
+  overflow-x: clip;
+}
+/* quiet default for everything that used to rise 24px */
+.case.mo .rv {
+  transform: none;
+  filter: blur(6px);
+  transition:
+    opacity 1.1s var(--mx),
+    filter 1.1s var(--mx);
+}
+.case.mo .rv.on {
+  filter: none;
+}
+/* hero: image opens in four columns, title enters from both sides */
+.case.mo .chero {
+  overflow-x: clip;
+}
+.case.mo .chero .cimg {
+  -webkit-mask:
+    linear-gradient(#000, #000) 0 100%/25.2% var(--w1) no-repeat,
+    linear-gradient(#000, #000) 33.34% 100%/25.2% var(--w2) no-repeat,
+    linear-gradient(#000, #000) 66.67% 100%/25.2% var(--w3) no-repeat,
+    linear-gradient(#000, #000) 100% 100%/25.2% var(--w4) no-repeat;
+  mask:
+    linear-gradient(#000, #000) 0 100%/25.2% var(--w1) no-repeat,
+    linear-gradient(#000, #000) 33.34% 100%/25.2% var(--w2) no-repeat,
+    linear-gradient(#000, #000) 66.67% 100%/25.2% var(--w3) no-repeat,
+    linear-gradient(#000, #000) 100% 100%/25.2% var(--w4) no-repeat;
+  transition:
+    --w1 1.3s var(--mx) 0.05s,
+    --w2 1.3s var(--mx) 0.15s,
+    --w3 1.3s var(--mx) 0.25s,
+    --w4 1.3s var(--mx) 0.35s;
+}
+.case.mo.hi .chero .cimg {
+  --w1: 100%;
+  --w2: 100%;
+  --w3: 100%;
+  --w4: 100%;
+}
+.case.mo .chero .cimg img {
+  transform: scale(1.22);
+  transition: transform 2.2s var(--mx) 0.1s;
+}
+.case.mo.hi .chero .cimg img {
+  transform: none;
+}
+.case.mo.skiph .chero .cimg {
+  -webkit-mask: none;
+  mask: none;
+  transition: none;
+}
+.case.mo.skiph .chero .cimg img {
+  transform: none;
+  transition: none;
+}
+.case.mo .chero h1 .ln {
+  overflow: visible;
+}
+.case.mo .chero h1 .ln > span {
+  transform: translateX(calc(var(--sd, -1) * 16vw));
+  opacity: 0;
+  filter: blur(10px);
+  transition:
+    transform 1.5s var(--mx),
+    opacity 0.9s var(--mx),
+    filter 1.2s var(--mx);
+}
+.case.mo .chero h1 .ln.on > span {
+  transform: none;
+  opacity: 1;
+  filter: none;
+}
+.case.mo .chero h1 .ln.lt > span,
+.case.mo .chero h1 .ln.lt.on > span {
+  transform: none;
+  opacity: 1;
+  filter: none;
+}
+.case.mo .chero .hl {
+  display: inline-block;
+  transform: translateX(calc(var(--sd, -1) * 14vw));
+  opacity: 0;
+  filter: blur(10px);
+  transition:
+    transform 1.5s var(--mx) calc(var(--i) * 45ms),
+    opacity 0.8s var(--mx) calc(var(--i) * 45ms),
+    filter 1.1s var(--mx) calc(var(--i) * 45ms);
+}
+.case.mo .chero .ln.on .hl {
+  transform: none;
+  opacity: 1;
+  filter: none;
+}
+.case.mo .chero .cmeta {
+  opacity: 0;
+  transition: opacity 1s var(--mx) 0.9s;
+}
+.case.mo.hi .chero .cmeta {
+  opacity: 1;
+}
+/* headings: words drop out of a mask */
+.case.mo .mw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0 0.16em;
+  margin: -0.12em 0 -0.16em;
+}
+.case.mo .mi {
+  display: inline-block;
+  transform: translateY(115%) rotate(3deg);
+  transform-origin: 0 100%;
+  transition: transform 1.25s var(--mx) calc(var(--i) * 55ms);
+}
+.case.mo .ws.rv {
+  opacity: 1;
+  filter: none;
+}
+.case.mo .on .mi {
+  transform: none;
+}
+.case.mo .sp.rv,
+.case.mo .shn dl,
+.case.mo .fc {
+  transition-delay: 0.3s;
+}
+/* cards and columns: wipe up, staggered */
+.case.mo .gi {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(28px);
+  transition:
+    clip-path 1.25s var(--mx) calc(var(--i) * 90ms),
+    transform 1.25s var(--mx) calc(var(--i) * 90ms);
+}
+.case.mo .gi.on {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+.case.mo .gl li span {
+  display: block;
+  transform: translateX(calc(var(--sd, 1) * 9vw));
+  opacity: 0;
+  transition:
+    transform 1.5s var(--mx) calc(0.15s + var(--i) * 90ms),
+    opacity 0.9s var(--mx) calc(0.15s + var(--i) * 90ms);
+}
+.case.mo .gl li:nth-child(even) span {
+  --sd: -1;
+}
+.case.mo .gl li.on span {
+  transform: none;
+  opacity: 1;
+}
+.case.mo .tl li i {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.5s var(--mx) calc(0.35s + var(--i) * 0.3s);
+}
+html[dir='rtl'] .case.mo .tl li i {
+  transform-origin: 100% 50%;
+}
+.case.mo .tl li.on i {
+  transform: none;
+}
+.case.mo .st li::after {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.2s var(--mx) calc(0.4s + var(--i) * 0.2s);
+}
+html[dir='rtl'] .case.mo .st li::after {
+  transform-origin: 100% 50%;
+}
+.case.mo .st li.on::after {
+  transform: none;
+}
+.case.mo .dtp em s {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.6s var(--mx) 0.5s;
+}
+html[dir='rtl'] .case.mo .dtp em s {
+  transform-origin: 100% 50%;
+}
+.case.mo .on .dtp em s {
+  transform: none;
+}
+.case.mo .sts b {
+  font-variant-numeric: tabular-nums;
+}
+/* images: open upward, settle from a zoom */
+.case.mo .cf.rv {
+  opacity: 1;
+  filter: none;
+}
+.case.mo .cf .cimg {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.5s var(--mx);
+}
+.case.mo .cf.on .cimg {
+  clip-path: inset(0 0 0 0);
+}
+.case.mo .cf .cimg img {
+  transform: scale(1.22);
+  transition: transform 2.2s var(--mx);
+}
+.case.mo .cf.on .cimg img {
+  transform: none;
+}
+/* screens: flatten out of perspective as they arrive */
+.case.mo .sx .shf {
+  transform: perspective(1600px) rotateX(calc((1 - var(--t, 1)) * 12deg))
+    rotateY(calc((1 - var(--t, 1)) * var(--ry, -9deg))) translateY(calc((1 - var(--t, 1)) * 56px));
+  transform-origin: 50% 100%;
+  transition:
+    opacity 1.1s var(--mx),
+    filter 1.1s var(--mx);
+}
+.case.mo .sx.rev .shf {
+  --ry: 9deg;
+}
+/* dark and tone bands grow into full bleed */
+.case.mo .scn {
+  --g: 1;
+}
+.case.mo .scn.k-ink,
+.case.mo .scn.k-tone {
+  clip-path: inset(
+    calc((1 - var(--g)) * 9vh) calc((1 - var(--g)) * 3.2vw) 0 calc((1 - var(--g)) * 3.2vw) round
+      calc((1 - var(--g)) * 40px) calc((1 - var(--g)) * 40px) 0 0
+  );
+}
+/* ribbon of screens on a 3D arc, driven by scroll */
+.case.mo .rib {
+  display: block;
+  position: relative;
+  height: 190vh;
+  margin: clamp(40px, 5vw, 96px) calc(var(--p) * -1) 0;
+}
+.rbs {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+  perspective: 1500px;
+  perspective-origin: 50% 42%;
+}
+.rc {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: clamp(230px, 27vw, 500px);
+  aspect-ratio: 4/3;
+  margin-top: calc(clamp(230px, 27vw, 500px) * -0.375);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--tone);
+  will-change: transform;
+  box-shadow: 0 28px 60px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.rc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.rbl {
+  position: absolute;
+  inset-inline-start: var(--p);
+  bottom: max(86px, 10vh);
+  font: 500 clamp(18px, 1.6vw, 28px)/1.1 var(--sw);
+  letter-spacing: -0.03em;
+}
+/* asterisk cursor over images */
+.case.mo .cimg:not(.cnt),
+.case.mo .rib {
+  cursor: none;
+}
+#ast {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  pointer-events: none;
+  z-index: 80;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+#ast.on {
+  opacity: 1;
+}
+#ast i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  margin-left: -1.5px;
+  background: #fff;
+  border-radius: 2px;
+}
+#ast i:nth-child(2) {
+  transform: rotate(60deg);
+}
+#ast i:nth-child(3) {
+  transform: rotate(120deg);
+}
+@media (max-width: 800px) {
+  .case.mo .chero .hl {
+    transform: translateX(calc(var(--sd, -1) * 30vw));
+  }
+  .case.mo .chero h1 .ln > span {
+    transform: translateX(calc(var(--sd, -1) * 30vw));
+  }
+  .case.mo .rib {
+    height: 170vh;
+  }
+}
