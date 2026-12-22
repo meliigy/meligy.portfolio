@@ -22,7 +22,7 @@ document.addEventListener('click', (e) => {
   } catch (_) {}
   document.body.classList.remove('pre');
   window.__sw = 1;
-  window.__hold = performance.now() + 1800;
+  window.__hold = performance.now() + 2500;
   window.__swb = 1;
   render(cur);
   window.__sw = 0;
@@ -57,12 +57,12 @@ document.addEventListener('click', (e) => {
           { translate: `${tx}px ${ty}px`, scale: String(sc), opacity: o.o },
           { translate: '0px 0px', scale: '1', opacity: fo }
         ],
-        { duration: 1000, delay: i * 16, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'backwards' }
+        { duration: 1700, delay: i * 22, easing: 'cubic-bezier(.65,0,.15,1)', fill: 'backwards' }
       );
     });
     setTimeout(() => {
       window.__swb = 0;
-    }, 1400);
+    }, 2200);
   });
 });
 const SND = {

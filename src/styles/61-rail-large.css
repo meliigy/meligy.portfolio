@@ -1,0 +1,118 @@
+/* Rail view, tall cards: the hero becomes one compact band and the cards take the rest of the screen. */
+@media (min-width: 701px) {
+  .home:not(.vh):not(.gridv):not(.hr) {
+    --top: 72px; /* where the hero band starts */
+    --band: 96px; /* hero band height */
+    --ch: calc(100vh - var(--top) - var(--band) - 52px); /* card height = everything that is left */
+    --cw: clamp(28.3vw, calc(var(--ch) * 0.8), 34vw);
+  }
+  .home:not(.vh):not(.gridv):not(.hr) .rail {
+    bottom: 8px;
+    gap: 8px;
+  }
+  .home:not(.vh):not(.gridv):not(.hr) .rail .card .im {
+    aspect-ratio: auto;
+    height: min(calc(var(--cw) * 1.25), var(--ch));
+  }
+  .home:not(.vh):not(.hr) .intro {
+    top: var(--top);
+  }
+  .home:not(.vh):not(.hr) .ihd {
+    --pw: 92px;
+    max-width: none;
+    grid-template-columns: var(--pw) auto minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'port nm otw .' 'port bio bio act';
+    column-gap: 18px;
+    row-gap: 6px;
+  }
+  .home:not(.vh):not(.hr) .ihi {
+    font-size: 26px;
+  }
+  .home:not(.vh):not(.hr) .iotw {
+    display: inline-flex;
+    justify-self: start;
+    height: 28px;
+    font-size: 13px;
+  }
+  .home:not(.vh):not(.hr) .ibio {
+    font-size: 17px;
+    line-height: 1.4;
+    max-width: 74ch;
+  }
+  .home:not(.vh):not(.hr) .iact {
+    align-self: end;
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+  .home:not(.vh):not(.hr) .iact .ib {
+    height: 40px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  .home:not(.vh):not(.hr) .iso {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (min-width: 701px) and (max-width: 1279px) {
+  .home:not(.vh):not(.hr) .more {
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .home:not(.vh):not(.hr) .more {
+    display: inline;
+  }
+}
+@media (min-width: 701px) and (max-width: 1099px) {
+  .home:not(.vh):not(.gridv):not(.hr) {
+    --cw: clamp(38vw, calc(var(--ch) * 0.8), 50vw);
+  }
+  .home:not(.vh):not(.hr) .ibio {
+    font-size: 15px;
+  }
+  .home:not(.vh):not(.hr) .isoc {
+    display: none;
+  }
+}
+
+/* slow, soft hover; the blur waits until the strip has settled so scrolling stays fluid */
+.rail .card .im .in {
+  transition:
+    transform 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s ease;
+}
+.rail .card .hv {
+  transition-duration: 0.9s;
+}
+.rail.mv .card:hover .im .in {
+  filter: none;
+}
+
+/* the header is taller on big screens */
+@media (min-width: 1600px) {
+  .home:not(.vh):not(.gridv):not(.hr) {
+    --top: 82px;
+    --band: 90px;
+  }
+  .home:not(.vh):not(.hr) .ihd {
+    --pw: 88px;
+  }
+}
+/* Arabic: the Fan / Rail switch moves to the left, away from the photo */
+@media (min-width: 1100px) {
+  html[dir='rtl'] .home:not(.vh) .vvw {
+    right: auto;
+    left: var(--p);
+  }
+}
+@media (max-width: 700px) {
+  .home:not(.vh):not(.gridv):not(.hr) {
+    --cw: 82vw;
+  }
+  .home:not(.vh):not(.gridv):not(.hr) .rail .card .im {
+    aspect-ratio: auto;
+    height: min(115vw, calc(100vh - 334px));
+  }
+}
