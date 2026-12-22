@@ -99,8 +99,8 @@
   grid-area: h1;
   margin: 0;
   font-family: var(--sw);
-  font-size: clamp(22px, min(2.2vw, 3.8vh), 44px);
-  font-weight: 500;
+  font-size: clamp(18px, min(1.7vw, 3vh), 34px);
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.045em;
   color: var(--mut);
@@ -238,7 +238,7 @@ html[lang='ar'] .ih1 {
     --pw: clamp(96px, 15vw, 150px);
   }
   .ih1 {
-    font-size: clamp(20px, 2.9vw, 30px);
+    font-size: clamp(18px, 2.4vw, 26px);
   }
   .vintro .more {
     display: none;
@@ -261,7 +261,7 @@ html[lang='ar'] .ih1 {
   row-gap: 10px;
 }
 .home:not(.vh) .ih1 {
-  font-size: clamp(20px, min(1.9vw, 3.3vh), 36px);
+  font-size: clamp(18px, min(1.5vw, 2.6vh), 28px);
   max-width: 62ch;
 }
 .home:not(.vh) .iact {
@@ -319,8 +319,8 @@ html[lang='ar'] .ih1 {
   }
   .ih1,
   .home:not(.vh) .ih1 {
-    font-size: 22px;
-    line-height: 1.1;
+    font-size: 18px;
+    line-height: 1.15;
     max-width: none;
   }
   .more,
@@ -370,7 +370,7 @@ html[lang='ar'] .ih1 {
 @media (max-width: 700px) and (max-height: 700px) {
   .ih1,
   .home:not(.vh) .ih1 {
-    font-size: 19px;
+    font-size: 16px;
   }
   .ihd,
   .vintro .ihd,
