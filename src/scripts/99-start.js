@@ -19,6 +19,7 @@ else {
   // opened on an inner page: no splash later, Home just appears
   window.__pld = 1;
   document.body.classList.remove('pre');
+  blurIn($('h1.ptitle', app), { delay: 150 });
 }
 
 document.addEventListener('click', async (e) => {

@@ -1,4 +1,4 @@
-/* Splash: the name fills with ink like a loading bar, the role sits under it. */
+/* Splash: photo in corner marks, then name and role letter by letter. */
 .spl {
   position: fixed;
   inset: 0;
@@ -24,50 +24,107 @@
 }
 .spw {
   position: relative;
+  display: grid;
+  justify-items: center;
+  visibility: hidden;
+}
+.spl.on .spw {
+  visibility: visible;
+}
+.spp {
+  --s: clamp(112px, 18vh, 190px);
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  margin-bottom: clamp(26px, 4.4vh, 48px);
+}
+.spc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  transform-origin: 0 0;
+  background: #d8d2c8;
+}
+.spc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  display: block;
+  filter: grayscale(1);
+  transition: filter 1.1s 0.2s ease;
+}
+/* one arrow, turned for each corner */
+.spm {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s;
+}
+.spm.a {
+  left: -14px;
+  top: -4px;
+}
+.spm.b {
+  right: -14px;
+  top: -4px;
+  scale: -1 1;
+}
+.spm.c {
+  left: -14px;
+  bottom: -4px;
+  scale: 1 -1;
+}
+.spm.d {
+  right: -14px;
+  bottom: -4px;
+  scale: -1 -1;
 }
 .spn {
-  --f: 0%;
   width: max-content;
-  padding-inline-end: 0.08em;
-  font-size: min(8.4vw, 168px);
+  font-size: min(7.6vw, 148px);
   font-weight: 700;
-  line-height: 1.24;
+  line-height: 1.16;
   letter-spacing: -0.045em;
   white-space: nowrap;
   transform-origin: 0 0;
   will-change: transform;
-  color: transparent;
-  background: linear-gradient(
-      90deg,
-      var(--ink) calc(var(--f) - 12%),
-      color-mix(in srgb, var(--ink) 16%, var(--bg)) var(--f)
-    );
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 .spr {
-  overflow: hidden;
-  padding-inline-start: 0.2em;
-  font-size: clamp(17px, 2.1vw, 40px);
+  margin-top: 6px;
+  font-size: clamp(18px, 2.3vw, 44px);
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -0.03em;
-}
-.spr span {
-  display: block;
-  animation: spr 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  color: var(--mut);
   transition:
     opacity 0.35s,
-    translate 0.5s cubic-bezier(0.7, 0, 0.15, 1);
+    filter 0.35s;
 }
-@keyframes spr {
-  from {
-    transform: translateY(105%);
-  }
-}
-.spl.out .spr span {
+.spl.out .spr {
   opacity: 0;
-  translate: 0 -40%;
+  filter: blur(8px);
+}
+.spl.out .spc img {
+  filter: grayscale(0);
+}
+.spl.out .spm {
+  opacity: 0;
+}
+.spl.out .spm.a {
+  translate: -14px -14px;
+}
+.spl.out .spm.b {
+  translate: 14px -14px;
+}
+.spl.out .spm.c {
+  translate: -14px 14px;
+}
+.spl.out .spm.d {
+  translate: 14px 14px;
 }
 
 /* Rail cards unroll one after another once the name is on its way */
