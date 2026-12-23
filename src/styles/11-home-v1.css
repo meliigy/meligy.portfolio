@@ -1,7 +1,16 @@
 /* Home page (first layer). */
 /* home */
+/* the height you can really see: on phones 100vh also counts the part behind the browser bar */
+:root {
+  --vh: 100vh;
+}
+@supports (height: 1svh) {
+  :root {
+    --vh: 100svh;
+  }
+}
 .home {
-  height: 100vh;
+  height: var(--vh);
   position: relative;
   overflow: hidden;
 }

@@ -4,7 +4,7 @@
     --top: 80px; /* space for the header, plus air above the hero band */
     --band: 92px; /* hero band height */
     --air: 36px; /* space between the band and the project names */
-    --ch: calc(100vh - var(--top) - var(--band) - var(--air) - 36px); /* everything that is left (36px = project name + bottom edge) */
+    --ch: calc(var(--vh) - var(--top) - var(--band) - var(--air) - 36px); /* everything that is left (36px = project name + bottom edge) */
     --cw: clamp(28.3vw, calc(var(--ch) * 0.8), 34vw);
   }
   .home:not(.vh):not(.gridv) .rail {
@@ -120,7 +120,14 @@
   }
   .home:not(.vh):not(.gridv) .rail .card .im {
     aspect-ratio: auto;
-    height: min(115vw, calc(100vh - 334px));
+    /* 96 top + 192 hero + 28 air + 28 project name + 16 bottom */
+    height: clamp(220px, calc(var(--vh) - 360px), 115vw);
+  }
+  .home:not(.vh) .intro {
+    top: 96px;
+  }
+  .home:not(.vh) .ihd {
+    row-gap: 14px;
   }
 }
 
@@ -164,4 +171,10 @@
 /* opening Home while it is set to Fan: no flash of the Rail layout on the way */
 .tile.sel.tofan .hdual > .home {
   opacity: 0;
+}
+/* very short phones, Fan: drop the project caption so it never touches the name */
+@media (max-width: 700px) and (max-height: 620px) {
+  .vh .vcap {
+    display: none;
+  }
 }
