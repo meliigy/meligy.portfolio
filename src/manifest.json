@@ -78,6 +78,7 @@
     "styles/50-motion-v3.css",
     "styles/51-motion-v4.css",
     "styles/60-home-hero.css",
-    "styles/61-rail-large.css"
+    "styles/61-rail-large.css",
+    "styles/62-splash.css"
   ]
 }

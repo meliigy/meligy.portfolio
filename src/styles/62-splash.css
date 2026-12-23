@@ -1,0 +1,80 @@
+/* Splash: the name fills with ink like a loading bar, the role sits under it. */
+.spl {
+  position: fixed;
+  inset: 0;
+  z-index: 3500;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: var(--sw);
+  color: var(--ink);
+}
+.spl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  transition: opacity 0.9s 0.25s ease;
+}
+.spl.out {
+  pointer-events: none;
+}
+.spl.out::before {
+  opacity: 0;
+}
+.spw {
+  position: relative;
+}
+.spn {
+  --f: 0%;
+  width: max-content;
+  padding-inline-end: 0.08em;
+  font-size: min(8.4vw, 168px);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform;
+  color: transparent;
+  background: linear-gradient(
+      90deg,
+      var(--ink) calc(var(--f) - 12%),
+      color-mix(in srgb, var(--ink) 16%, var(--bg)) var(--f)
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.spr {
+  overflow: hidden;
+  padding-inline-start: 0.2em;
+  font-size: clamp(17px, 2.1vw, 40px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.spr span {
+  display: block;
+  animation: spr 0.9s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    opacity 0.35s,
+    translate 0.5s cubic-bezier(0.7, 0, 0.15, 1);
+}
+@keyframes spr {
+  from {
+    transform: translateY(105%);
+  }
+}
+.spl.out .spr span {
+  opacity: 0;
+  translate: 0 -40%;
+}
+
+/* Rail cards unroll one after another once the name is on its way */
+.rail .card .im {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.5s cubic-bezier(0.65, 0, 0.15, 1);
+}
+body.pre .rail .card .im {
+  clip-path: inset(0 0 100% 0);
+}

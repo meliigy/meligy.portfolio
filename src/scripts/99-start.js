@@ -15,7 +15,11 @@ if (MODE === 'path' && readRoute() === cur && location.hash) history.replaceStat
 render(cur);
 document.documentElement.classList.remove('booting');
 if (cur === '#/') playIntro();
-else document.body.classList.remove('pre');
+else {
+  // opened on an inner page: no splash later, Home just appears
+  window.__pld = 1;
+  document.body.classList.remove('pre');
+}
 
 document.addEventListener('click', async (e) => {
   const a = e.target.closest && e.target.closest('a.dl');

@@ -3,8 +3,7 @@
 :root {
   --sw: Switzer, Inter, 'Helvetica Neue', Arial, sans-serif;
 }
-.vh,
-.vpl {
+.vh {
   font-family: var(--sw);
 }
 .vh {
@@ -278,70 +277,6 @@ body.pre .fcard .im {
   height: 32px;
 }
 
-.vpl {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  background: var(--bg);
-  color: var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
-}
-.vpl.out {
-  transform: translateY(-100%);
-}
-.vpl.out .vor {
-  opacity: 0;
-}
-.vor {
-  position: relative;
-  width: 50vmin;
-  height: 50vmin;
-}
-.vorb {
-  position: absolute;
-  inset: 0;
-}
-.vot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 13vmin;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  opacity: 0;
-}
-.vot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.voc {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.voc b {
-  font-size: clamp(48px, 10vmin, 140px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  font-variant-numeric: tabular-nums;
-}
-.voc span {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  opacity: 0.6;
-}
 @media (min-width: 1100px) {
   .vbot {
     right: auto;
@@ -405,9 +340,6 @@ body.pre .fcard .im {
   background: rgba(17, 17, 17, 0.14);
 }
 @media (prefers-reduced-motion: reduce) {
-  .vpl {
-    display: none;
-  }
   .vcap,
   .vbot,
   .vsd,
