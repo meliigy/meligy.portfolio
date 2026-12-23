@@ -1,0 +1,45 @@
+/* Project page, first screen (desktop): the whole cover on one side, the name on the other.
+   scripts/50-open-case.js (heroRect) uses the same numbers, so change both together. */
+@media (min-width: 801px) {
+  .chero {
+    --cw: min(calc((100vh - 172px) * 0.8), 46vw); /* cover width; its shape is always 4:5, never cropped */
+    --lw: calc(100vw - var(--cw) - 72px); /* room left for the name */
+    --fs: min(10.5vw, 27vh, calc(var(--lw) / (var(--n, 8) * 0.5)));
+  }
+  .chero .cimg {
+    inset-inline: auto var(--p);
+    top: 84px;
+    width: var(--cw);
+    height: calc(var(--cw) * 1.25);
+  }
+  .chero .cimg .lab {
+    display: none;
+  }
+  .chero h1 {
+    top: calc(84px + var(--cw) * 1.25);
+    translate: 0 -100%;
+    line-height: 1;
+    margin-top: calc(var(--fs) * -0.02); /* tails of g, p, y end on the cover's bottom edge */
+  }
+  html[lang='ar'] .chero h1 {
+    font-size: var(--fs);
+  }
+  .chero .cmeta {
+    top: 92px;
+    bottom: auto;
+    right: auto;
+    left: auto;
+    inset-inline-start: 0;
+    width: min(var(--lw), 560px);
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .chero .cmeta div {
+    font-size: 14px;
+    line-height: 20px;
+    text-transform: none;
+  }
+  /* length of the pinned scroll: bigger = slower */
+  .case.mo .chero {
+    --tr: 380vh;
+  }
+}

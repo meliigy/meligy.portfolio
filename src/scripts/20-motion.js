@@ -131,29 +131,29 @@ function mountScrub(cs, cf, off, wide) {
   function hero_(P) {
     if (Math.abs(P - lp) < 0.0002) return;
     lp = P;
-    const e = ez(rp(P, 0, 0.36)),
+    const e = ez(rp(P, 0.02, 0.44)),
       s = 1 - 0.97 * e;
     pic0.style.translate = (tx * e).toFixed(1) + 'px ' + (ty * e).toFixed(1) + 'px';
     pic0.style.scale = s.toFixed(4);
     pic0.style.borderRadius = (e * 260).toFixed(1) + 'px';
-    pic0.style.opacity = (1 - rp(P, 0.31, 0.37)).toFixed(3);
+    pic0.style.opacity = (1 - rp(P, 0.37, 0.44)).toFixed(3);
     if (pic) pic.style.scale = Math.pow(s, -0.42).toFixed(4);
     const n = lns.length;
     lns.forEach((l, i) => {
       const d = (n - 1 - i) * 0.03,
-        o = ez(rp(P, d, d + 0.14));
+        o = ez(rp(P, d + 0.02, d + 0.18));
       setL(l, 1 - o, o * 14);
     });
     if (meta) {
-      const o = ez(rp(P, 0, 0.12));
+      const o = ez(rp(P, 0.02, 0.16));
       setL(meta, 1 - o, o * 10);
     }
     if (st && st.n) {
       const n = st.n;
       for (let i = 0; i < n; i++) {
-        const a = 0.26 + i * 0.04,
-          d = 0.56 + (n - 1 - i) * 0.03,
-          v = ez(rp(P, a, a + 0.12)) * (1 - ez(rp(P, d, d + 0.12)));
+        const a = 0.36 + i * 0.05,
+          d = 0.82 + (n - 1 - i) * 0.02,
+          v = ez(rp(P, a, a + 0.14)) * (1 - ez(rp(P, d, d + 0.1)));
         if (Math.abs(v - st.v[i]) > 0.002 || v === 0 || v === 1) {
           st.v[i] = v;
           paint(st.L[i], v);
@@ -172,7 +172,7 @@ function mountScrub(cs, cf, off, wide) {
         pt = cl(-hero.getBoundingClientRect().top / tr, 0, 3);
       if (hp < 0) hp = pt;
       else {
-        hp += (pt - hp) * (1 - Math.exp(-dt / 85));
+        hp += (pt - hp) * (1 - Math.exp(-dt / 170));
         if (Math.abs(pt - hp) < 0.0005) hp = pt;
         else moving = true;
       }

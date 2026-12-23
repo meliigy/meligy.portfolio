@@ -1,6 +1,6 @@
 /* Card to case page: the image grows into the case hero. */
 /* card -> case */
-/* where the hero image lands on a case page; mirrors the .chero CSS (title strip on top, image edge to edge below it) */
+/* where the hero image lands on a case page; mirrors styles/63-case-hero.css (whole 4:5 cover at the far side) */
 function heroRect(p) {
   const w = document.documentElement.clientWidth,
     h = innerHeight;
@@ -9,9 +9,8 @@ function heroRect(p) {
       iw = w - pd * 2;
     return { l: pd, t: 76, w: iw, h: iw * 1.25 };
   }
-  const fs = Math.min(0.115 * innerWidth, (0.9 * innerWidth) / (p.n.length * 0.52)),
-    t = 60 + fs * 0.9 + 22;
-  return { l: 0, t: t, w: w, h: h - t - 48 };
+  const cw = Math.min((h - 172) * 0.8, innerWidth * 0.46);
+  return { l: AR ? 16 : w - 16 - cw, t: 84, w: cw, h: cw * 1.25 };
 }
 async function openCase(c) {
   if (busy) return;
