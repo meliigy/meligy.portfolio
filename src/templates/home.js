@@ -64,7 +64,7 @@ const homeH = (f) => {
       )}</div><div class="vintro">${intro}</div><div class="vcap" aria-hidden="true"><div class="vt" id="vtt"><span class="vn"><span id="vno">01</span>/${String(PR.length).padStart(2, '0')}</span><b id="vpn">${PR[0].n}</b><i id="vcat">${PR[0].tag}, ${PR[0].yr}</i></div></div><div class="vbot"><span class="vhint">[ Scroll ]</span><span class="vcr">Designed and built by Meligy</span><span class="vyr">\u00a9 2026</span></div><div class="vctl"><button class="vsd" id="vsd" type="button" aria-pressed="false">${sp}<span>Sound off</span></button>${vsw('wheel')}</div></section>`;
   }
   return f
-    ? `<div class="hdual"><section class="home hr">${intro}<div class="rail">${PR.map(card).join('')}</div></section><section class="home gridv" data-lenis-prevent><div class="ptitle">${t('cases')}</div><div class="rail">${PR.map(card).join('')}</div></section></div>`
+    ? `<div class="hdual"><section class="home hr">${intro}<div class="rail">${PR.map(card).join('')}</div></section><section class="home gridv"><div class="ptitle">${t('cases')}</div><div class="rail">${PR.map(card).join('')}</div></section></div>`
     : `<section class="home">${vsw('rail')}${intro}<div class="rail" id="rl">${[0, 1, 2]
         .flatMap(() => PR)
         .map(card)

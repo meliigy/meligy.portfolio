@@ -33,6 +33,7 @@ function mkTile(h, r) {
   t.dataset.h = h;
   const f = document.createElement('div');
   f.className = 'face';
+  f.inert = true; // a preview: the whole tile is one button, links inside it do nothing
   f.innerHTML = faceHTML(h);
   t.appendChild(f);
   pos(t, r);
@@ -152,8 +153,7 @@ mv.addEventListener(
   'wheel',
   (e) => {
     if (!mvOn || pendingSelect) return;
-    const g = e.target.closest && e.target.closest('.gridv');
-    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : g ? 0 : e.deltaY;
+    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     if (!dx) return;
     e.preventDefault();
     mvScroll(dx * 1.2);
@@ -190,6 +190,7 @@ async function selectTile(i) {
   const t = tiles[i],
     h = t.dataset.h;
   t.classList.add('sel');
+  if (h === '#/' && vmode() === 'wheel') t.classList.add('tofan');
   t.classList.remove('gm');
   {
     const bb = mv.querySelector('.mvsoc');
