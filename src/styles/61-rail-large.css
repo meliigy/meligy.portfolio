@@ -116,3 +116,24 @@
     height: min(115vw, calc(100vh - 334px));
   }
 }
+
+/* hover caption: name above, description hangs below it, so they never overlap */
+.rail .hv {
+  background: linear-gradient(
+    rgba(0, 0, 0, 0) 45%,
+    rgba(0, 0, 0, 0.72) 88%
+  );
+}
+.rail .hv b {
+  bottom: 74px;
+}
+.rail .hv em {
+  bottom: auto;
+  top: calc(100% - 66px);
+  inset-inline-end: 16px;
+  font-size: 13px;
+  line-height: 17px;
+}
+.rail .hv .mq {
+  bottom: 108px;
+}

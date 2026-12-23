@@ -164,30 +164,64 @@
 .rail .card {
   cursor: none;
 }
+/* "View project" cursor: the site's primary pill button, following the pointer */
 #fol {
   position: fixed;
   left: 0;
   top: 0;
-  width: 90px;
-  height: 90px;
-  margin: -45px 0 0 -45px;
-  border-radius: 50%;
-  background: rgba(120, 120, 120, 0.72);
-  backdrop-filter: blur(4px);
   z-index: 66;
   pointer-events: none;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font:
-    italic 20px/1 'Instrument Serif',
-    serif;
-  color: #d4ff63;
-  transform: scale(0);
-  transition: transform 0.5s var(--ex);
+  will-change: transform;
 }
-#fol.on {
-  transform: scale(1);
+#fol .fp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 15px/1 var(--sw);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  translate: -50% -50%;
+  scale: 0.6;
+  opacity: 0;
+  transition:
+    scale 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+#fol.on .fp {
+  scale: 1;
+  opacity: 1;
+}
+#fol.on.dn .fp {
+  scale: 0.94;
+}
+#fol svg {
+  display: block;
+  flex: none;
+}
+html[lang='ar'] #fol .fp {
+  padding: 0 20px 0 16px;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  letter-spacing: 0;
+}
+html[lang='ar'] #fol svg {
+  transform: scaleX(-1);
+}
+/* the cursor already carries the arrow */
+@media (hover: hover) {
+  .hv .ar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fol .fp {
+    scale: 1;
+    transition: none;
+  }
 }
 .im img,
 .cimg img {

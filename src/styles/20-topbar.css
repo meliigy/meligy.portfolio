@@ -175,12 +175,6 @@ html[lang='ar'] .hv em {
   font-size: 12px;
   line-height: 15px;
 }
-html[lang='ar'] #fol {
-  font:
-    italic 20px/1.2 'IBM Plex Sans Arabic',
-    sans-serif;
-  color: #d4ff63;
-}
 html[lang='ar'] .sigh {
   text-align: right;
 }

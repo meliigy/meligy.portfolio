@@ -67,7 +67,7 @@ const I18 = {
     playground: 'playground',
     pcontact: 'contact',
     next: 'Next case',
-    view: 'View<br>Project',
+    view: 'View project',
     aboutP:
       'Mohamed Elmeligy, Product &amp; UX Designer in Cairo. Driven by the challenge of connecting user needs, business goals, and thoughtful design.',
     tabClient: 'Client',
@@ -107,7 +107,7 @@ const I18 = {
     playground: 'تجارب',
     pcontact: 'تواصل',
     next: 'المشروع التالي',
-    view: 'عرض<br>المشروع',
+    view: 'عرض المشروع',
     aboutP:
       'محمد المليجي، مصمم منتجات وتجربة مستخدم في القاهرة. يحرّكني التحدي في الربط بين احتياجات المستخدمين وأهداف العمل وتصميم مدروس.',
     tabClient: 'عميل',

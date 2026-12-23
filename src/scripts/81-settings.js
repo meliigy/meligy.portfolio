@@ -5,7 +5,7 @@ function applyStatic() {
     e.innerHTML = t(e.dataset.i);
   });
   $$('[data-p]').forEach((e) => (e.placeholder = t(e.dataset.p)));
-  fol.innerHTML = t('view');
+  folText();
 }
 function applyTheme() {
   const tb = document.getElementById('tb');
