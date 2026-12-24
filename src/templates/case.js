@@ -62,6 +62,43 @@ const caseH = (p, f) => {
     'Reduced motion respected'
   ];
   const intro = `<section class="scn sov" id="s-overview" data-sc="overview"><div class="cintro"><p class="stmt rv">${F(p, 'txt')}</p>${NAS ? `<dl class="cdl rv"><div><dt>Role</dt><dd>${F(p, 'role')}</dd></div><div><dt>Scope</dt><dd>${L('Branding, UX, UI, design system', 'هوية، تجربة مستخدم، واجهات، نظام تصميم')}</dd></div><div><dt>Team</dt><dd>${L('UI/UX design team', 'فريق التصميم UI/UX')}</dd></div><div><dt>Language</dt><dd>${L('Arabic and English', 'عربي وإنجليزي')}</dd></div><div><dt>Live site</dt><dd><a href="https://nastonas.org/" target="_blank" rel="noopener">nastonas.org</a></dd></div></dl>` : `<dl class="cdl rv"><div><dt>Role</dt><dd>${F(p, 'role')}</dd></div><div><dt>Timeline</dt><dd>${p.yr}, 3 months</dd></div><div><dt>Team</dt><dd>Product, engineering, content</dd></div><div><dt>Tools</dt><dd>Figma, FigJam, Notion</dd></div></dl>${p.draft ? `<p class="cnote">Draft story. Copy, numbers and images are placeholders until the final case study is written.</p>` : ''}`}</div></section>`;
+  // the real Nas2Nas design system: values are the Figma variables, pictures are cut from the Figma screens
+  const nasSystem = () => {
+    const DS = {card:[437,608],done:[411,587],ben:[256,478],don:[256,478],comp:[256,268],country:[218,212],prog:[302,240],next:[160,48],back:[132,48],donate:[114,44],login:[110,44],field:[688,195],radio:[1000,166],tabs:[928,64],alert:[968,72],step:[343,281],tags:[298,80],bar:[934,86],en:[994,120],ar:[290,35],icons:[560,56]};
+    const pc = (k, r) =>
+      `<img src="${A('nas2nas-ds-' + k)}" width="${DS[k][0]}" height="${DS[k][1]}" alt="" loading="lazy" decoding="async"${r ? ` style="border-radius:${r}px"` : ''}>`;
+    const ramp = (nm, a) =>
+      `<li class="rv"><b dir="ltr">${nm}</b><ul>${a.map(([s, c, d]) => `<li style="background:${c};color:${d ? '#fdfdfc' : '#012916'}"><span>${s}</span><span>${c}</span></li>`).join('')}</ul></li>`;
+    const pn = (c, cap, body) =>
+      `<figure class="dsp rv ${c}"><div>${body}</div><figcaption>${cap}</figcaption></figure>`;
+    const h = (x) => `<h4 class="dsh rv" aria-level="3">${x}</h4>`;
+    return (
+      h(L('Colour', 'الألوان')) +
+      `<ul class="dsr" dir="ltr">${
+        ramp('Primary', [['25', '#f7fdf9'], ['50', '#e6efeb'], ['100', '#dae7e1'], ['200', '#cddfd7'], ['300', '#8bb7a2'], ['500', '#036234', 1], ['800', '#02361d', 1], ['900', '#012916', 1]]) +
+        ramp('Secondary', [['25', '#fdfdfc'], ['100', '#e6e0cf'], ['200', '#dad1b8'], ['500', '#ae9a65'], ['600', '#9e8c5c'], ['700', '#7c6d48', 1], ['900', '#49412a', 1]]) +
+        ramp('Tertiary', [['50', '#f3f1ec'], ['100', '#dbd5c5'], ['500', '#8b7745', 1], ['700', '#635431', 1]]) +
+        ramp('Status', [['Success', '#118c4a', 1], ['Warning', '#f79009'], ['Danger', '#f04438'], ['Info', '#1570ef', 1]])
+      }</ul>` +
+      h(L('Type', 'الخط')) +
+      `<div class="dst"><div class="dsf rv">${pc('en') + pc('ar')}<p>${L('RB, one family for Arabic and English', 'خط RB، عائلة واحدة للعربية والإنجليزية')}</p></div><ul class="dsz rv" dir="ltr">${[['H2', 40, 60], ['H3', 32, 54], ['Title-Md', 24, 36], ['Title-Sm', 20, 30], ['Text-Lg', 18, 28], ['Text-Md', 16, 24], ['Text-Sm', 14, 20], ['Caption', 12, 18]].map(([n, s, l]) => `<li><b style="font-size:${s}px">${n}</b><span>${s} / ${l}</span></li>`).join('')}</ul></div>` +
+      h(L('Spacing and corners', 'المسافات والزوايا')) +
+      `<div class="dsg" dir="ltr"><ul class="dss rv">${[['Xs', 4], ['Md', 8], ['Lg', 12], ['Xl', 16], ['2Xl', 20], ['3Xl', 24], ['4Xl', 32], ['5Xl', 40], ['7Xl', 64], ['8Xl', 80]].map(([n, v]) => `<li><i style="width:${v}px"></i><span>${n}</span><span>${v}</span></li>`).join('')}</ul><ul class="dsc rv">${[['Xs', 4], ['Sm', 8], ['Md', 12], ['Lg', 16], ['Xl', 20], ['2Xl', 24], ['3Xl', 32], ['Full', 99]].map(([n, v]) => `<li><i style="border-radius:${v}px"></i><span>${n}${v < 99 ? ' ' + v : ''}</span></li>`).join('')}</ul></div>` +
+      h(L('Components', 'المكونات')) +
+      `<div class="dsx">${
+        pn('w6 tint stk', L('Project card: open and completed', 'بطاقة المشروع: جارٍ ومكتمل'), pc('card', 16) + pc('done', 16)) +
+        pn('w6', L('Statistic cards', 'بطاقات الإحصائيات'), pc('don', 32) + pc('comp', 32) + pc('ben', 32)) +
+        pn('w4', L('Buttons: filled and outlined', 'الأزرار: مملوء ومحدد'), pc('next', 24) + pc('back', 24) + pc('donate', 22) + pc('login', 22)) +
+        pn('w4', L('Tags, shown in Arabic', 'الوسوم بالعربية'), pc('tags')) +
+        pn('w4 tint', L('Programme and country cards', 'بطاقة البرنامج والدولة'), pc('prog', 16) + pc('country', 12)) +
+        pn('w6', L('Choice cards', 'بطاقات الاختيار'), pc('radio', 16)) +
+        pn('w6', L('Form fields', 'حقول النموذج'), pc('field')) +
+        pn('w8 col', L('Tabs, alert and donation progress', 'التبويبات والتنبيه وتقدم التبرع'), pc('tabs', 32) + pc('alert', 16) + pc('bar')) +
+        pn('w4 tint', L('Stepper, right to left', 'خطوات التبرع من اليمين لليسار'), pc('step', 16)) +
+        pn('w12', L('Programme icons', 'أيقونات البرامج'), pc('icons'))
+      }</div>`
+    );
+  };
   const nasScenes = () => [
     SC(
       'context',
@@ -176,8 +213,8 @@ const caseH = (p, f) => {
           'أربع مراحل، وكل مرحلة سلّمت التالية نتيجة واضحة.'
         ),
         L(
-          'Branding set the look and voice. UX defined structure and journeys. UI turned them into screens. The design system grew alongside the UI, so each new screen reused what was already made.',
-          'حددت الهوية الشكل والنبرة، وحدد تصميم التجربة البنية والرحلات، وحولتها الواجهات إلى شاشات، ونما نظام التصميم بالتوازي معها فاستخدمت كل شاشة جديدة ما سبق بناؤه.'
+          'Branding set the look and voice. UX defined structure and journeys. The design system turned both into ready parts. UI put those parts together into screens.',
+          'حددت الهوية الشكل والنبرة، وحدد تصميم التجربة البنية والرحلات، وحوّلهما نظام التصميم إلى عناصر جاهزة، ثم جمعتها الواجهات في شاشات.'
         )
       ) +
         tl([
@@ -198,21 +235,20 @@ const caseH = (p, f) => {
             )
           ],
           [
+            L('Design system', 'نظام التصميم'),
+            2,
+            L(
+              'Reusable foundations and components, so every screen starts from the same parts.',
+              'أسس ومكونات قابلة لإعادة الاستخدام، فتبدأ كل شاشة من العناصر نفسها.'
+            )
+          ],
+          [
             L('UI design', 'تصميم الواجهات'),
             3,
             L(
               'Strategy turned into polished interfaces for donations, sponsorships and community engagement.',
               'تحويل الاستراتيجية إلى واجهات متقنة للتبرع والكفالات والمشاركة المجتمعية.'
             )
-          ],
-          [
-            L('Design system', 'نظام التصميم'),
-            2,
-            L(
-              'Built alongside the UI: reusable foundations and components that keep the platform consistent.',
-              'بُني بالتوازي مع الواجهات: أسس ومكونات قابلة لإعادة الاستخدام تحفظ اتساق المنصة.'
-            ),
-            'par'
           ]
         ])
     ),
@@ -272,6 +308,23 @@ const caseH = (p, f) => {
                 'Review the summary, attach the transfer notice and confirm'
               ]
         )
+    ),
+    SC(
+      'system',
+      L('System', 'النظام'),
+      L('Design system', 'نظام التصميم'),
+      L('Before the screens', 'قبل الشاشات'),
+      'k-ink',
+      lead(
+        L(
+          'One set of parts, ready before the screens.',
+          'مجموعة واحدة من العناصر، جاهزة قبل الشاشات.'
+        ),
+        L(
+          'Colour, type, spacing and corners live as Figma variables, and components read from them. A tag, for example, has its own tokens such as Tag/Danger/Bg/Color, so one change reaches every screen in both languages.',
+          'الألوان والخطوط والمسافات والزوايا كلها متغيرات في Figma، والمكونات تقرأ منها. الوسم مثلًا له متغيراته الخاصة مثل Tag/Danger/Bg/Color، فيصل التعديل الواحد إلى كل شاشة باللغتين.'
+        )
+      ) + nasSystem()
     ),
     SC(
       'donate',
@@ -464,61 +517,6 @@ const caseH = (p, f) => {
               `<figure class="rv"><a class="fpw" href="${A('nas2nas-r' + k)}" target="_blank" rel="noopener" aria-label="${L('Open the full page: ', 'افتح الصفحة كاملة: ')}${nm}"><img src="${A('nas2nas-r' + k)}" alt="" style="aspect-ratio:${ar}" loading="lazy" decoding="async"></a><figcaption class="fc">${nm}</figcaption></figure>`
           )
           .join('')}</div><p class="fc fpn">${L('Numbers inside the screens are sample data.', 'الأرقام داخل الشاشات بيانات تجريبية.')}</p>`
-    ),
-    SC(
-      'system',
-      L('System', 'النظام'),
-      L('Design system', 'نظام التصميم'),
-      L('Built while designing', 'يُبنى أثناء التصميم'),
-      'k-ink',
-      lead(
-        L(
-          'One set of parts that works in both directions.',
-          'مجموعة واحدة من العناصر تعمل في الاتجاهين.'
-        ),
-        L(
-          'Built over two weeks, alongside the UI: colour and type, buttons, form fields, campaign cards, progress bars and tags. Everything mirrors for right to left, so Arabic and English come from the same components.',
-          'بُني خلال أسبوعين بالتوازي مع الواجهات: الألوان والخطوط والأزرار وحقول النماذج وبطاقات الحملات وأشرطة التقدم والوسوم. وكلها تنعكس لليمين واليسار، فتأتي العربية والإنجليزية من المكونات نفسها.'
-        )
-      ) +
-        `<ul class="swt rv" aria-label="${L('Colours', 'الألوان')}">${[
-          ['#02361d', L('Deep green', 'أخضر عميق')],
-          ['#036234', L('Green', 'أخضر')],
-          ['#8b7745', L('Gold', 'ذهبي')],
-          ['#f3f1ec', L('Cream', 'كريمي')]
-        ]
-          .map(([c, nm]) => `<li style="--c:${c}"><b>${nm}</b><span>${c}</span></li>`)
-          .join('')}</ul><div class="dts">${[
-          [
-            `<span class="b1">${L('Donate now', 'تبرع الآن')}</span><span class="b2">${L('Details', 'التفاصيل')}</span>`,
-            L('Buttons: filled and outlined', 'الأزرار: مملوء ومحدد')
-          ],
-          [
-            `<span class="fl"><i>${L('Email', 'البريد')}</i><u>name@email.com</u></span>`,
-            L('Form field', 'حقل نموذج')
-          ],
-          [
-            `<span class="cd"><b>${L('Winter campaign', 'حملة الشتاء')}</b><em><s style="width:38%"></s></em><i>38%</i></span>`,
-            L('Campaign card', 'بطاقة حملة')
-          ],
-          [
-            `<span class="pb"><em><s style="width:82%"></s></em><em><s style="width:46%"></s></em><em><s style="width:18%"></s></em></span>`,
-            L('Progress bars', 'أشرطة التقدم')
-          ],
-          [
-            `<span class="tgs"><i>${L('Zakat', 'زكاة')}</i><i>${L('Relief', 'إغاثة')}</i><i>${L('Completed', 'مكتمل')}</i></span>`,
-            L('Tags', 'الوسوم')
-          ],
-          [
-            `<span class="rt"><i>Donate now</i><i dir="rtl">تبرع الآن</i></span>`,
-            L('Mirrored for RTL', 'معكوس لـ RTL')
-          ]
-        ]
-          .map(
-            ([a, c]) =>
-              `<div class="rv"><div class="dtp" aria-hidden="true">${a}</div><span>${c}</span></div>`
-          )
-          .join('')}</div>`
     ),
     SC(
       'impact',

@@ -81,6 +81,7 @@
     "styles/61-rail-large.css",
     "styles/62-splash.css",
     "styles/63-case-hero.css",
-    "styles/64-case-screens.css"
+    "styles/64-case-screens.css",
+    "styles/65-case-system.css"
   ]
 }
