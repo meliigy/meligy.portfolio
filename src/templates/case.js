@@ -235,7 +235,8 @@ const caseH = (p, f) => {
           L('The logo over an image of a hand reaching out', 'الشعار فوق صورة يد ممدودة'),
           'White logo on a green and gold blurred photo of a hand reaching out',
           'fb'
-        )
+        ) +
+        `<figure class="pat rv"><div class="patg"><img src="${A('nas2nas-r16')}" alt="Mint pattern of leaves and hearts" loading="lazy" decoding="async"><img src="${A('nas2nas-r17')}" alt="Sand pattern of leaves and hearts" loading="lazy" decoding="async"><img src="${A('nas2nas-r18')}" alt="Gold row of the leaf figure on dark green" loading="lazy" decoding="async"></div><figcaption class="fc">${L('One pattern, drawn from the logo: page headers, card frames and the footer', 'نقشة واحدة مأخوذة من الشعار: رؤوس الصفحات وإطارات البطاقات والفوتر')}</figcaption></figure>`
     ),
     SC(
       'ux',
@@ -254,23 +255,79 @@ const caseH = (p, f) => {
         )
       ) +
         sub(L('The main menu', 'القائمة الرئيسية')) +
-        `<ul class="ia rv">${(AR ? ['الرئيسية', 'البرنامج الإغاثي', 'البرنامج التنموي', 'قصص منجزة', 'إحصائيات وأرقام', 'المدونة', 'تواصل معنا'] : ['Home', 'Relief Program', 'Development Program', 'Completed Stories', 'Statistics', 'Blog', 'Contact Us']).map((x) => `<li>${x}</li>`).join('')}<li class="on">${L('Donate now', 'تبرع الآن')}</li></ul>` +
+        `<ul class="ia rv">${(AR ? ['الرئيسية', 'البرنامج الإغاثي', 'البرنامج التنموي', 'القصص', 'الإحصائيات', 'المدونة', 'تواصل معنا'] : ['Home', 'Relief Program', 'Development Program', 'Stories', 'Statistics', 'Blog', 'Contact Us']).map((x) => `<li>${x}</li>`).join('')}<li class="on">${L('Donate now', 'تبرع الآن')}</li></ul>` +
         sub(L('The donation path', 'مسار التبرع')) +
         st(
           AR
             ? [
-                'اختر الحملة من الرئيسية أو من صفحة المشاريع',
-                'راجع التكلفة والمتبقي ونسبة الإنجاز',
-                'اختر طريقة الدفع: بطاقة عبر منصة آمنة، أو محفظة وتحويل بنكي',
-                'أكمل التبرع ثم وثّقه على الموقع'
+                'اختر المشروع من الرئيسية أو من صفحة المشاريع',
+                'حدد نوع التبرع: مرة واحدة أو شهري',
+                'اختر طريقة الدفع: بطاقة، أو محفظة محلية أو دولية',
+                'راجع الملخص وأرفق إشعار التحويل ثم أكّد'
               ]
             : [
-                'Pick a campaign from the home page or the projects page',
-                'Check total cost, what is left and percent funded',
-                'Choose how to pay: card through a secure platform, or wallet and bank transfer',
-                'Complete the donation and document it on the site'
+                'Pick a project from the home page or the projects page',
+                'Choose one-time or monthly',
+                'Choose how to pay: card, local wallet or international wallet',
+                'Review the summary, attach the transfer notice and confirm'
               ]
         )
+    ),
+    SC(
+      'donate',
+      L('Donation', 'التبرع'),
+      L('The donation flow', 'رحلة التبرع'),
+      L('Three steps, nothing hidden', 'ثلاث خطوات بلا مفاجآت'),
+      'k-tone',
+      lead(
+        L(
+          'Three steps, and the donor always knows what they are giving, how, and how much.',
+          'ثلاث خطوات، والمتبرع يعرف دائمًا ماذا يعطي وكيف وكم.'
+        ),
+        L(
+          'Donors pay from different countries, so one checkout would not fit everyone. Cards, local wallets and international wallets share the same three steps.',
+          'المتبرعون يدفعون من دول مختلفة، فلا تكفي طريقة دفع واحدة للجميع. البطاقات والمحافظ المحلية والدولية تسير كلها في الخطوات الثلاث نفسها.'
+        )
+      ) +
+        `<div class="sxs">` +
+        [
+          [
+            10,
+            '1040/720',
+            L('Choose the type', 'اختر النوع'),
+            L(
+              'One-time or monthly, picked from two large cards. The project, its total cost and what is left stay in view, so the donor remembers why they came.',
+              'مرة واحدة أو شهريًا، من بطاقتين كبيرتين. ويبقى المشروع وتكلفته والمتبقي أمام المتبرع، فلا ينسى لماذا جاء.'
+            ),
+            L('Step 1: donation type', 'الخطوة 1: نوع التبرع')
+          ],
+          [
+            11,
+            '1040/1246',
+            L('Choose how to pay', 'اختر طريقة الدفع'),
+            L(
+              'Three tabs keep the payment routes apart. The share that supports the team is optional and shows its amount before the donor agrees. From $500, donors can ask for documentation.',
+              'ثلاثة تبويبات تفصل بين طرق الدفع. ونسبة دعم الفريق اختيارية ويظهر مبلغها قبل الموافقة. ومن 500 دولار يمكن للمتبرع طلب توثيق.'
+            ),
+            L('Step 2: amount and payment method', 'الخطوة 2: المبلغ وطريقة الدفع')
+          ],
+          [
+            12,
+            '1040/830',
+            L('Review and confirm', 'راجع وأكّد'),
+            L(
+              'Donor, project, amount, team share and total on one screen. The donor attaches the transfer notice here, then confirms.',
+              'بيانات المتبرع والمشروع والمبلغ ونسبة الفريق والإجمالي في شاشة واحدة. وهنا يرفق المتبرع إشعار التحويل ثم يؤكد.'
+            ),
+            L('Step 3: summary and transfer notice', 'الخطوة 3: الملخص وإشعار التحويل')
+          ]
+        ]
+          .map(
+            ([k, ar, h, tx, cap], i) =>
+              `<div class="sx ${i % 2 ? 'rev' : ''}"><div class="shn rv"><span class="tg">${L('Step', 'خطوة')} ${i + 1}</span><h4 aria-level="3">${h}</h4><p class="sp">${tx}</p></div>${NI(k, ar, cap, cap, 'shf')}</div>`
+          )
+          .join('') +
+        `</div>`
     ),
     SC(
       'interface',
@@ -383,7 +440,18 @@ const caseH = (p, f) => {
             'shf'
           )
         ) +
-        `</div>`
+        `</div>` +
+        sub(L('Full pages, top to bottom', 'صفحات كاملة من أولها لآخرها')) +
+        `<div class="fps">${[
+          [13, L('Home', 'الرئيسية'), '1440/7238'],
+          [14, L('Relief program', 'البرنامج الإغاثي'), '1440/4990'],
+          [15, L('Statistics', 'الإحصائيات'), '1440/3912']
+        ]
+          .map(
+            ([k, nm, ar]) =>
+              `<figure class="rv"><a class="fpw" href="${A('nas2nas-r' + k)}" target="_blank" rel="noopener" aria-label="${L('Open the full page: ', 'افتح الصفحة كاملة: ')}${nm}"><img src="${A('nas2nas-r' + k)}" alt="" style="aspect-ratio:${ar}" loading="lazy" decoding="async"></a><figcaption class="fc">${nm}</figcaption></figure>`
+          )
+          .join('')}</div><p class="fc fpn">${L('Numbers inside the screens are sample data.', 'الأرقام داخل الشاشات بيانات تجريبية.')}</p>`
     ),
     SC(
       'system',
@@ -402,10 +470,10 @@ const caseH = (p, f) => {
         )
       ) +
         `<ul class="swt rv" aria-label="${L('Colours', 'الألوان')}">${[
-          ['#014021', L('Deep green', 'أخضر عميق')],
-          ['#005828', L('Green', 'أخضر')],
-          ['#8d7743', L('Gold', 'ذهبي')],
-          ['#f5f0ea', L('Cream', 'كريمي')]
+          ['#02361d', L('Deep green', 'أخضر عميق')],
+          ['#036234', L('Green', 'أخضر')],
+          ['#8b7745', L('Gold', 'ذهبي')],
+          ['#f3f1ec', L('Cream', 'كريمي')]
         ]
           .map(([c, nm]) => `<li style="--c:${c}"><b>${nm}</b><span>${c}</span></li>`)
           .join('')}</ul><div class="dts">${[

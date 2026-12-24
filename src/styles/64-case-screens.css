@@ -1,0 +1,83 @@
+/* Case study: brand pattern strips and full-page screens */
+.pat {
+  margin: 72px 0 0;
+}
+.patg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.patg img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.patg img:last-child {
+  grid-column: 1/-1;
+}
+/* a window onto a very long page: the page travels up as you scroll past it */
+.fps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.fps figure {
+  margin: 0;
+  min-width: 0;
+}
+.fpw {
+  display: block;
+  container-type: size;
+  height: min(78vh, 860px);
+  overflow: hidden;
+  background: #fdfdfc;
+  view-timeline: --fp;
+}
+.fpw img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fpn {
+  margin-top: 12px;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fpw img {
+      animation: fpan linear both;
+      animation-timeline: --fp;
+      animation-range: cover 42% cover 88%;
+    }
+  }
+}
+@keyframes fpan {
+  to {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+@media (max-width: 800px) {
+  .patg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .fpw {
+    height: 66vh;
+  }
+}
+html[lang='ar'] .swt li > span {
+  direction: ltr;
+  text-align: right;
+}
+.scn > .fb:has(+ .pat) {
+  margin-bottom: 0;
+}
+/* keep the space before the images load */
+.patg img {
+  aspect-ratio: 750/170;
+}
+.patg img:last-child {
+  aspect-ratio: 1384/36;
+}
