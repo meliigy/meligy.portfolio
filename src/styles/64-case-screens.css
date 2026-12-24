@@ -81,3 +81,70 @@ html[lang='ar'] .swt li > span {
 .patg img:last-child {
   aspect-ratio: 1384/36;
 }
+
+/* phones: same moving window, one per screen */
+.mbh {
+  margin-top: clamp(72px, 9vw, 150px);
+}
+.mbh .sp {
+  max-width: 56ch;
+  margin-top: 20px;
+}
+.mbs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 28px);
+  margin-top: clamp(32px, 4vw, 64px);
+}
+.mbs figure {
+  margin: 0;
+  min-width: 0;
+}
+.mbf {
+  container-type: size;
+  aspect-ratio: 375/800;
+  overflow: hidden;
+  border: 6px solid #111;
+  border-radius: 34px;
+  background: #fff;
+  view-timeline: --mb;
+}
+[data-theme='dark'] .mbf {
+  border-color: #3a3a38;
+}
+.mbf img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mbs .fc {
+  text-align: center;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .mbf img {
+      animation: fpan linear both;
+      animation-timeline: --mb;
+      animation-range: cover 42% cover 88%;
+    }
+  }
+}
+@media (max-width: 1000px) {
+  .mbs {
+    grid-template-columns: repeat(5, min(62vw, 260px));
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin-inline: calc(var(--p) * -1);
+    padding-inline: var(--p);
+    scrollbar-width: none;
+  }
+  .mbs figure {
+    scroll-snap-align: center;
+  }
+}
+/* the row scrolls sideways here, so each screen simply shows its top */
+@media (max-width: 1000px) {
+  .mbf img {
+    animation: none;
+  }
+}

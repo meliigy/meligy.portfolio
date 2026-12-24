@@ -441,6 +441,18 @@ const caseH = (p, f) => {
           )
         ) +
         `</div>` +
+        `<div class="mbh"><p class="sbig rv">${L('On a phone, in Arabic first.', 'على الموبايل، والعربية أولًا.')}</p><p class="sp rv">${L('The same parts, mirrored for right to left. Cards stack in one column, the statistics become a deck, and the donation steps sit above the form so the donor always knows where they are.', 'العناصر نفسها معكوسة من اليمين لليسار. البطاقات في عمود واحد، والإحصائيات مجموعة بطاقات فوق بعضها، وخطوات التبرع فوق النموذج ليعرف المتبرع دائمًا أين هو.')}</p></div><div class="mbs" tabindex="0" role="group" aria-label="${L('Mobile screens', 'شاشات الموبايل')}">${[
+          [20, L('Home', 'الرئيسية'), '375/9129'],
+          [21, L('Project details', 'تفاصيل المشروع'), '375/3704'],
+          [22, L('Payment', 'الدفع'), '375/2816'],
+          [23, L('Statistics', 'الإحصائيات'), '375/4151'],
+          [24, L('Sign in', 'تسجيل الدخول'), '375/812']
+        ]
+          .map(
+            ([k, nm, ar]) =>
+              `<figure class="rv"><div class="mbf"><img src="${A('nas2nas-r' + k)}" alt="${nm}" style="aspect-ratio:${ar}" loading="lazy" decoding="async"></div><figcaption class="fc">${nm}</figcaption></figure>`
+          )
+          .join('')}</div>` +
         sub(L('Full pages, top to bottom', 'صفحات كاملة من أولها لآخرها')) +
         `<div class="fps">${[
           [13, L('Home', 'الرئيسية'), '1440/7238'],
